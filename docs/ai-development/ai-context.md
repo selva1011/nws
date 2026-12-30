@@ -4,7 +4,7 @@ Product/source context updated **2026-11-18**; the package-version snapshot belo
 
 ## Product and journeys
 
-NWS is a Chennai office-seating catalogue for individuals and teams. The user authorized a complete UI/UX redesign on **2026-11-18**; on **2026-11-19** the logo artwork was removed (text brand name), a short-lived dark theme was replaced by the current white showroom catalogue with charcoal and yellow, and the catalogue browsing UX was rebuilt. Original product images are preserved; framed display copies are used on screen. [Design system](design-system.md) supersedes the earlier light and cyan/navy visual rules.
+NWS is a Chennai office-seating catalogue for individuals and teams. The user authorized a complete UI/UX redesign on **2026-11-18**; on **2026-11-19** the logo artwork was removed (text brand name), a short-lived dark theme was replaced by a white showroom catalogue with charcoal and yellow, and the catalogue browsing UX was rebuilt; on **2026-12-30**, at the client's request, the charcoal-and-yellow palette was replaced by the current white, blue and yellow palette measured from three client reference images (colour and images only; layout and behaviour unchanged). The same day a site-wide motion system was added on the `motion` package; it is implemented but not yet verified, and [Motion](motion.md) owns it. Original product images are preserved; framed display copies are used on screen. [Design system](design-system.md) supersedes the earlier light and cyan/navy visual rules.
 
 | Journey | Current implementation | Boundary |
 |---|---|---|
@@ -18,7 +18,7 @@ Services/about are brand-specific server-rendered pages. Unsupported certificati
 
 ## System in one paragraph
 
-One Next.js App Router app, six fixed page routes, 32 product details and one legacy POST endpoint. Root layout mounts Header/Footer and owns the main landmark. All page entry files are Server Components with focused clients for navigation, finder, catalogue, gallery and enquiries. Quote reads searchParams and renders on demand; other marketing pages/product details prerender. Content stays local; catalogue.ts owns product records. No database, CMS, auth, global store, server action, automatic email service or application fetch remains in mounted UI. The legacy contact API still logs arbitrary submissions; it has no UI caller. Four standalone components are unmounted. See [Architecture](architecture.md) and [Data flow](data-flow.md).
+One Next.js App Router app, six fixed page routes, 32 product details and one legacy POST endpoint. Root layout mounts MotionProvider and Header/Footer and owns the main landmark. All page entry files are Server Components with focused clients for navigation, finder, catalogue, gallery, enquiries and motion. Quote reads searchParams and renders on demand; other marketing pages/product details prerender. Content stays local; catalogue.ts owns product records. No database, CMS, auth, global store, server action, automatic email service or application fetch remains in mounted UI. The legacy contact API still logs arbitrary submissions; it has no UI caller. Two standalone components (ImageCarousel, Experience) are unmounted. See [Architecture](architecture.md) and [Data flow](data-flow.md).
 
 ## Toolchain snapshot
 
@@ -26,7 +26,7 @@ Versions agree between installed package metadata and `package-lock.json` on the
 
 | Package/tool | Declared in package.json | Installed / locked |
 |---|---|---|
-| Motion | `^14.14.0` | `14.14.0` (added 2026-11-30; not yet imported in app code) |
+| Motion | `^14.14.0` | `14.14.0` (added 2026-11-30; imported by the motion provider, runtime and components since 2026-12-30, see [Motion](motion.md)) |
 | Next.js | `16.3.0` | `16.3.0` |
 | React / React DOM | `19.2.8` | `19.2.8` each |
 | TypeScript | `^5` | `5.9.3` |
@@ -48,6 +48,7 @@ Sources: [package.json](../../package.json), [lockfile](../../package-lock.json)
 - Component reuse: [Registry](component-registry.md).
 - State, filters, forms, API contract: [Data flow](data-flow.md).
 - Visual values: [Design system](design-system.md); future UI quality: [Frontend guidelines](frontend-guidelines.md).
+- Animation: [Motion](motion.md).
 - Risk evaluation: [Known issues](known-issues.md), [Security](security.md), [Performance](performance.md).
 - Workflow/checks/history: [Development workflow](development-workflow.md), [Testing](testing-and-validation.md), [Decision log](decision-log.md).
 

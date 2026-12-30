@@ -54,7 +54,10 @@ export default function CatalogueView({ active }: { active: string }) {
           aria-labelledby={`group-${cat}`}
           className="mt-12 first-of-type:mt-10 md:mt-16"
         >
-          <div className="mb-5 flex items-baseline gap-3 border-b border-[var(--color-border)] pb-3">
+          <div
+            data-reveal="up"
+            className="mb-5 flex items-baseline gap-3 border-b border-[var(--color-border)] pb-3"
+          >
             <h3
               id={`group-${cat}`}
               className="text-xl font-medium tracking-[-0.02em]"
@@ -67,7 +70,7 @@ export default function CatalogueView({ active }: { active: string }) {
           </div>
           <ul className="catalogue-grid">
             {products.map((product) => (
-              <li key={product.slug}>
+              <li key={product.slug} data-reveal="fade">
                 <ProductCard product={product} />
               </li>
             ))}

@@ -9,6 +9,7 @@ The intended production domain is `nwsworkspace.com`, with Vercel as the deploym
 - Next.js 16 App Router with React 19
 - TypeScript in strict mode
 - Tailwind CSS v4 through `@tailwindcss/postcss`
+- Motion (`motion` package) for animation, used through the site's own [motion system](docs/ai-development/motion.md)
 - npm and Node.js
 
 Page content is currently defined in the route files. There is no database, CMS, authentication, checkout, or external content API.
@@ -49,7 +50,7 @@ npm run test:e2e      # Playwright E2E + accessibility (builds and serves on :31
 
 The root layout mounts the shared header and footer for every page. Product filtering uses `type` or `category` query parameters, for example `/products?type=Executive`.
 
-The 2026-11-19 design is a white seating showroom: near-black type, charcoal selection and bright yellow primary actions, with chairs aligned on a common baseline using framed copies of the original photos. The brand name appears as text in place of the logo artwork. See the [design contract](docs/ai-development/design-system.md).
+The design is a white seating showroom with blue and yellow used throughout (palette updated 2026-12-30): navy-ink type, brand-blue links, selection and focus, yellow primary actions and solid blue feature bands, with chairs aligned on a common baseline using framed copies of the original photos. The brand name appears as text in place of the logo artwork. See the [design contract](docs/ai-development/design-system.md).
 
 ## Implementation and limitations
 

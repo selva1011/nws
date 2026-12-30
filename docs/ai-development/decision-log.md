@@ -6,6 +6,65 @@ Records intentional documentation/architecture decisions. Older entries below ar
 
 ---
 
+## 2026-12-30 — One rectangular button shape; footer enquiry button on phones only
+
+| Field | Value |
+|---|---|
+| **Status** | Implemented; verification pending (no lint, type-check, build, tests or browser check run) |
+| **Problem** | The header redesign introduced pill and circular buttons while the rest of the site uses 8px rectangles. The footer's "Let's plan your seating" button also repeated the "Plan your seating" button already visible in the sticky header on larger screens. |
+| **Decision** | (1) Every button uses the established 8px-radius rectangle: the header CTA is the unmodified `.button-primary`, and the navigation track and highlight, menu button, contact icon tiles, gallery arrows and zoom label, slideshow control and home card arrow follow. (2) The footer button is `sm:hidden`: it shows only below 640px, exactly where the header has no visible enquiry button. |
+| **Alternatives considered** | Making all buttons pills to match the header: rejected, the client asked to keep the existing rectangular style. Hiding the footer button from lg: rejected, the header button is already visible from sm. |
+| **Consequences** | New buttons must not override the shared radius; the rule is in [Design system](design-system.md#type-and-composition). |
+| **Affected areas** | `components/Header.tsx`, `Footer.tsx`, `NavPanels.tsx`, `SeatingShowcase.tsx`, unmounted `ImageCarousel.tsx`, `app/page.tsx`, `app/products/[slug]/ProductGallery.tsx` |
+| **Approver** | User request on 2026-12-30 |
+
+---
+
+## 2026-12-30 — Launch loader, stronger motion and a choreographed seat finder switch
+
+| Field | Value |
+|---|---|
+| **Status** | Implemented; verification pending (no lint, type-check, build, tests or browser check run) |
+| **Problem** | After the first motion pass the client found the animation too faint, the seat finder's switch ordinary, and wanted a branded loading moment when the site is first opened. |
+| **Decision** | (1) A launch loader, `components/AppLoader.tsx`: an original seating mark in brand blue and yellow that assembles in CSS and lifts like a curtain; shown once per browser session, timed by `--loader-hold` / `--loader-exit`. (2) Stronger values throughout: travel distances, spring landings (`SPRING_REVEAL`), tilt up to 28°, larger hover and press, doubled hero parallax. On the first load, on-screen `data-reveal` blocks travel in as the loader lifts. (3) The seat finder switch is choreographed in `components/SeatFinder.tsx`: gliding selection pill, chair swivel out and in, floor pulse, sliding text. Details in [Motion](motion.md). |
+| **Alternatives considered** | A JavaScript-driven loader that waits for hydration or window load: rejected, it can hang on a slow or failed script; the CSS timeline cannot. Showing the loader on every full load: rejected as repetitive; once per session. `AnimatePresence` for the seat finder: rejected, it delays the new content and leaves exiting content mounted when the engine has not loaded (and in unit tests). |
+| **Reasoning** | The loader covers the page rather than hiding it, so content, assistive technology and interaction are unaffected, and it gives first-load entrances a moment to start unseen. First-load entrances and click swaps never fade text, so nothing is caught half transparent. |
+| **Consequences** | Every fresh browser session (including each e2e test) shows the loader for about 2.2s; clicks pass through it. `suppressHydrationWarning` is now on `<html>` because the inline session script sets `data-intro` before hydration. Three more product photos load with the seat finder. The seat finder's resting stage has a new soft yellow floor disc. |
+| **Affected areas** | `app/layout.tsx`, `app/globals.css`, `components/AppLoader.tsx`, `components/AppLoader.module.css`, `components/SeatFinder.tsx`, `components/motion-runtime.ts`, `components/motion-presets.ts`, `components/Parallax.tsx`, [Motion](motion.md), [Component registry](component-registry.md) |
+| **Approver** | User request on 2026-12-30: make motion more noticeable, give the seat finder a more advanced switch with the photo changing, and add a seating-icon loader in blue and yellow for the initial load |
+
+---
+
+## 2026-12-30 — Motion through an attribute-driven runtime and small `m` components (supersedes staged adoption)
+
+| Field | Value |
+|---|---|
+| **Status** | Implemented; verification pending (see Consequences) |
+| **Problem** | The site was to gain animation throughout with the already-installed `motion` package: scroll reveals, hover and press feedback, page entrances and products that turn on hover (goals as recorded in [Motion](motion.md#goals)). The usual pattern, wrapping each section in an animated Client Component with `initial` / `whileInView`, conflicts with server-rendered pages and with the test suites. |
+| **Decision** | Adopt Motion in three layers. (1) A DOM runtime, `components/motion-runtime.ts`, started once by `MotionProvider` in the root layout; pages and components opt in with `data-reveal`, `data-lift` and `data-press`. (2) Small `m` Client Components only where motion values are needed: `Tilt`, `Parallax`, `ScrollProgress`. (3) CSS-only first-paint entrances (`.intro-rise`, `.intro-settle`). `LazyMotion strict` loads the engine through a dynamic import. The unused `ScrollReveal` and `PageTransition` components were deleted. [Motion](motion.md) is the canonical contract and replaces the staged-adoption guidance formerly in the Design system. |
+| **Alternatives considered** | (1) Wrap sections in animated Client Components (`motion.div` with `initial` / `whileInView`): rejected; it needs a client boundary around every animated section and renders the hidden starting state into the server HTML, so content is invisible until JavaScript runs. (2) A true 360° product rotation: not possible with the current catalogue, which has one photograph per product (see Consequences). |
+| **Reasoning** | No hidden server HTML: the runtime hides an element only if it is below the fold when the runtime registers it. Server Components are preserved: a page adds an attribute, not `"use client"`. The engine is code-split behind `LazyMotion`. The tests stay valid: no wrapper between `<main>` and sections, no transform on catalogue tiles, no fade on click-swapped content, and the runtime does nothing in jsdom. |
+| **Consequences** | The hover "rotation" is a 3D tilt of a single photo (up to 18° by default), not an all-round view; a true 360° needs spin photography of each product, and the upgrade path is in [Motion](motion.md#tilt--product-rotation-on-hover). `LazyMotion strict` makes the full `motion.*` components throw; use `m`. New motion must follow [Rules that keep the tests valid](motion.md#rules-that-keep-the-tests-valid). The CSS button press scale now applies only before the runtime starts (`html:not([data-motion])`). **Lint, type-check, build, unit and e2e checks were not run for this change, and no browser check was made; they are owed by a separate verification pass.** |
+| **Affected areas** | `app/layout.tsx`, `app/globals.css` (Motion block), new `components/MotionProvider.tsx`, `motion-runtime.ts`, `motion-presets.ts`, `motion-features.ts`, `Tilt.tsx`, `Parallax.tsx`, `ScrollProgress.tsx`; deleted `components/ScrollReveal.tsx` and `PageTransition.tsx`; pages and `Header.tsx`, `Footer.tsx`, `ProductCard.tsx`, `SeatFinder.tsx`, `ContactForm.tsx` as listed in the [Motion map](motion.md#motion-map); docs |
+| **Approver** | User request on 2026-12-30: use Framer Motion across the application for scroll, hover and click, rotate a product when it is hovered, and document it |
+
+---
+
+## 2026-12-30 — Blue, yellow and white palette measured from client reference images (supersedes charcoal and yellow)
+
+| Field | Value |
+|---|---|
+| **Status** | Implemented; verification pending (see Consequences) |
+| **Problem** | The client rejected the black/charcoal + yellow look of the 2026-11-19 showroom and supplied three reference images. The site had to become white by default with blue and yellow used throughout; the request covers colour and the three images, not layout, copy or behaviour. |
+| **Decision** | Take every blue and yellow as a pixel measurement from the three images (dominant-colour clustering of blue-hue and yellow-hue pixels plus point samples). Define them as `--palette-*` primitives and build the existing role tokens from them: navy ink text, brand blue `#0167D3` for links, small accents, outlines, selection and focus, yellow `#FED304` as the primary-action fill and as decoration. Add tone-scope classes (`.tone-brand`, `.tone-navy`, `.tone-azure`, `.tone-light`) that re-scope the role tokens inside a section, and display the three client images in place of `nws-hero.png`. Follow-up the same day, also at the client's request: the home page's intro headline, paragraph, "Explore seating" button and "Help me choose" link were removed so the showroom picture fills the first screen edge to edge (the `h1` is kept visually hidden), and the footer was compacted (one-line call to action, inline link groups, tighter spacing). |
+| **Alternatives considered** | (1) Keep one flat token set and restyle each band by hand: rejected; every component inside a band would need overrides. (2) Use the images' dominant mid blues `#247BC6` / `#0285EC` as the brand blue: rejected; 4.45:1 and 3.77:1 with white fail AA for small text. |
+| **Reasoning** | Role names stay stable, so components keep their classes and a tone class restyles a whole band, shared utilities included. `#0167D3` is the most vivid measured blue that still passes AA with white in both directions (5.41:1). |
+| **Consequences** | `--color-gold` is removed (its uses are now `--color-brand`) and charcoal fills are removed. Yellow may be decoration on white (never text, an icon or a control's only outline, at 1.44:1) and an accent on the deep-blue and navy bands. A product photo stage inside a band must carry `.tone-light`. `nws-hero.png` stays on disk but is no longer displayed; the three reference images are illustrative and must not be described as NWS products or a delivered project. **Lint, type-check, build, unit and e2e checks were not run as part of this change, and no browser check was made; they are owed by a separate verification pass.** The contrast figures in [Design system](design-system.md) are calculated from token values, not measured in a browser. |
+| **Affected areas** | `app/globals.css`, `app/layout.tsx`, home, products, product detail and services pages, `ProductGallery.tsx`, `components/Header.tsx`, `Footer.tsx`, `SeatFinder.tsx`, `ContactForm.tsx`, token names in unmounted `Experience.tsx` and `ImageCarousel.tsx`, `public/images/` (three added files), docs |
+| **Approver** | User authorization on 2026-12-30, relaying the client's request |
+
+---
+
 ## 2026-11-19 — Automated testing stack
 
 | Field | Value |

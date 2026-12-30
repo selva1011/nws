@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import SeatingShowcase from "@/components/SeatingShowcase";
+import ShowroomSection from "@/components/ShowroomSection";
 
 export const metadata: Metadata = {
   title: "Workspace Services | NWS Chennai",
@@ -51,9 +52,9 @@ const services = [
 export default function Services() {
   return (
     <>
-      <section className="border-b border-[var(--color-border)] bg-[var(--color-surface)]">
+      <ShowroomSection layout="photo">
         <div className="site-container grid items-center gap-10 py-12 md:grid-cols-[1.1fr_1fr] md:py-16">
-          <div>
+          <div className="intro-rise">
             <p className="eyebrow mb-5">Workspace services</p>
             <h1 className="display-title !text-[clamp(44px,5.5vw,74px)]">
               The whole space.
@@ -68,20 +69,11 @@ export default function Services() {
               Discuss your workspace
             </Link>
           </div>
-          <div className="relative h-[320px] overflow-hidden rounded-[100px_12px_12px_12px] md:h-[400px]">
-            <Image
-              src="/images/nws-hero.png"
-              alt="Workspace inspiration with coordinated seating and desks"
-              fill
-              preload
-              sizes="(max-width: 767px) 90vw, 600px"
-              className="object-cover object-right"
-            />
-          </div>
+          <SeatingShowcase className="h-[320px] md:h-[400px]" />
         </div>
-      </section>
+      </ShowroomSection>
       <section className="site-container section-space grid items-start gap-10 md:grid-cols-[.7fr_1.3fr] md:gap-20">
-        <div className="md:sticky md:top-24">
+        <div data-reveal="up" className="md:sticky md:top-[calc(var(--header-height)+24px)]">
           <p className="eyebrow mb-4">How we can help</p>
           <h2 className="section-title">
             From first ideas
@@ -94,7 +86,7 @@ export default function Services() {
             team.
           </p>
         </div>
-        <div>
+        <div data-reveal="up">
           {services.map((service, i) => (
             <details
               key={service.title}
@@ -109,35 +101,6 @@ export default function Services() {
               </Link>
             </details>
           ))}
-        </div>
-      </section>
-      <section className="border-y border-[var(--color-border)] bg-[var(--color-surface)] section-space">
-        <div className="site-container">
-          <h2 className="section-title mb-10">A simple way to get started.</h2>
-          <ol className="grid gap-9 md:grid-cols-3">
-            {[
-              [
-                "Share the picture",
-                "Tell us about your space, your team and what you want to change.",
-              ],
-              [
-                "Explore the options",
-                "Review the collection and discuss the details that matter to your project.",
-              ],
-              [
-                "Agree the next steps",
-                "Confirm the product specifications, scope, pricing and timing before proceeding.",
-              ],
-            ].map(([title, copy], i) => (
-              <li key={title}>
-                <span className="mb-5 grid h-10 w-10 place-items-center rounded-full bg-[var(--color-selected)] text-sm font-semibold text-[var(--color-on-selected)]">
-                  {i + 1}
-                </span>
-                <h3 className="text-xl font-medium">{title}</h3>
-                <p className="copy mt-3 text-sm">{copy}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
     </>

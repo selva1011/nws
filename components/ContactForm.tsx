@@ -90,7 +90,7 @@ export default function ContactForm({
           </p>
         </div>
         {models.length > 0 && (
-          <div className="rounded-lg border-l-[3px] border-[var(--color-gold)] bg-[var(--color-surface)] p-4">
+          <div className="rounded-lg border-l-[3px] border-[var(--color-brand)] bg-[var(--color-surface)] p-4">
             <p className="text-xs font-semibold">Your selected seating</p>
             <ul className="mt-2 space-y-1 text-sm">
               {models.map((model) => (
@@ -219,6 +219,7 @@ export default function ContactForm({
         <div
           ref={result}
           tabIndex={-1}
+          data-reveal="slide"
           className="mt-8 border-t border-[var(--color-border)] pt-7"
         >
           <h3 className="text-xl font-medium">

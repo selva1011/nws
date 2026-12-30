@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <section className="site-container section-space grid items-center gap-10 md:grid-cols-2 md:gap-16">
-      <div>
+      <div className="intro-rise">
         <p className="eyebrow mb-5">Hello, we’re NWS</p>
         <h1 className="display-title !text-[clamp(44px,5vw,68px)]">
           A space for your
@@ -37,7 +37,7 @@ export default function AboutPage() {
           fill
           preload
           sizes="(max-width: 767px) 90vw, 620px"
-          className="object-contain p-8"
+          className="intro-settle object-contain p-8"
         />
       </div>
     </section>

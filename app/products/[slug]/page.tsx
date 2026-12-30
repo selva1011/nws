@@ -120,11 +120,11 @@ export default async function ProductDetail({
             aria-label="Breadcrumb"
             className="flex flex-wrap gap-2 text-xs text-[var(--color-text-muted)]"
           >
-            <Link href="/" className="underline-offset-4 hover:underline">
+            <Link href="/" className="hover:text-[var(--color-brand)]">
               Home
             </Link>
             <span aria-hidden="true">/</span>
-            <Link href="/products" className="underline-offset-4 hover:underline">
+            <Link href="/products" className="hover:text-[var(--color-brand)]">
               Products
             </Link>
             <span aria-hidden="true">/</span>
@@ -139,10 +139,10 @@ export default async function ProductDetail({
             name={product.title}
             images={product.images}
           />
-          <div className="md:sticky md:top-24 md:py-2">
+          <div className="md:sticky md:top-[calc(var(--header-height)+24px)] md:py-2">
             <Link
               href={`/products?type=${product.cat}`}
-              className="text-[13px] font-semibold text-[var(--color-text-muted)] underline decoration-[var(--color-gold)] decoration-2 underline-offset-4 hover:text-[var(--color-text)]"
+              className="text-[13px] font-semibold text-[var(--color-brand)] hover:text-[var(--color-brand-hover)]"
             >
               {categoryTitle(product.cat)}
             </Link>
@@ -188,7 +188,7 @@ export default async function ProductDetail({
           aria-labelledby="specifications-heading"
           className="mt-16 grid gap-6 border-t border-[var(--color-border)] pt-10 md:mt-20 md:grid-cols-[1fr_1.6fr] md:gap-12"
         >
-          <div>
+          <div data-reveal="up">
             <h2
               id="specifications-heading"
               className="text-2xl font-semibold tracking-[-0.03em]"
@@ -199,7 +199,7 @@ export default async function ProductDetail({
               Verified catalogue details for this model.
             </p>
           </div>
-          <div>
+          <div data-reveal="up">
             <table className="w-full border-collapse text-left text-sm">
               <caption className="sr-only">
                 {product.title} specifications
@@ -227,7 +227,7 @@ export default async function ProductDetail({
                 not yet listed for this model.{" "}
                 <Link
                   href={`/quote?models=${product.slug}`}
-                  className="font-semibold text-[var(--color-text)] underline decoration-[var(--color-gold)] decoration-2 underline-offset-4"
+                  className="font-semibold text-[var(--color-text)] underline decoration-[var(--color-brand)] decoration-2 underline-offset-4"
                 >
                   Ask our team
                 </Link>{" "}
@@ -238,7 +238,10 @@ export default async function ProductDetail({
         </section>
         {related.length > 0 && (
           <section aria-labelledby="related-heading" className="mt-16 md:mt-20">
-            <div className="mb-5 flex flex-wrap items-baseline justify-between gap-4 border-b border-[var(--color-border)] pb-3">
+            <div
+              data-reveal="up"
+              className="mb-5 flex flex-wrap items-baseline justify-between gap-4 border-b border-[var(--color-border)] pb-3"
+            >
               <h2
                 id="related-heading"
                 className="text-xl font-medium tracking-[-0.02em]"
@@ -251,7 +254,7 @@ export default async function ProductDetail({
             </div>
             <ul className="catalogue-grid">
               {related.map((item) => (
-                <li key={item.slug}>
+                <li key={item.slug} data-reveal="fade">
                   <ProductCard product={item} />
                 </li>
               ))}

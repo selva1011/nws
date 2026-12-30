@@ -26,7 +26,7 @@ export default function ImageCarousel({
         {images.map((src, i) => (
           <div
             key={i}
-            className="snap-center min-w-[280px] sm:min-w-[420px] md:min-w-[520px] rounded-2xl overflow-hidden bg-white/5 border border-white/6 shadow-lg"
+            className="snap-center min-w-[280px] sm:min-w-[420px] md:min-w-[520px] rounded-2xl overflow-hidden bg-[var(--color-surface)] border border-[var(--color-border)] shadow-lg"
           >
             <img
               src={src}
@@ -45,7 +45,7 @@ export default function ImageCarousel({
         <button
           aria-label="Previous"
           onClick={() => scroll("left")}
-          className="rounded-full bg-[rgba(255,255,255,0.06)] p-2 text-white shadow-md backdrop-blur-md hover:bg-[rgba(255,255,255,0.1)]"
+          className="rounded-lg border border-[var(--color-border)] bg-[var(--color-page)]/95 p-2 text-[var(--color-brand)] shadow-md backdrop-blur-md hover:border-[var(--color-brand)]"
         >
           ‹
         </button>
@@ -55,7 +55,7 @@ export default function ImageCarousel({
         <button
           aria-label="Next"
           onClick={() => scroll("right")}
-          className="rounded-full bg-[rgba(255,255,255,0.06)] p-2 text-white shadow-md backdrop-blur-md hover:bg-[rgba(255,255,255,0.1)]"
+          className="rounded-lg border border-[var(--color-border)] bg-[var(--color-page)]/95 p-2 text-[var(--color-brand)] shadow-md backdrop-blur-md hover:border-[var(--color-brand)]"
         >
           ›
         </button>

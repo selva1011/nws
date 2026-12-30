@@ -1,36 +1,76 @@
 @import "tailwindcss";
 
+/* Palette. Every value is a pixel measurement from the client's three
+   reference images (2026-12-30); see docs/ai-development/design-system.md.
+   Components never use these directly: they use the role tokens below. */
 :root {
   color-scheme: light;
-  /* Surfaces */
-  --color-page: #ffffff;
-  --color-surface: #f5f5f5;
-  --color-raised: #ebebeb;
-  /* Product photo stage; photos blend onto it with multiply (white -> stage). */
-  --color-image-surface: #f4f4f4;
-  /* Text */
-  --color-text: #171717;
-  --color-text-muted: #4a4a4a;
-  --color-placeholder: #6b6b6b;
-  /* Yellow: primary actions only. Gold: small accents (>= 4.6:1 on white). */
-  --color-accent: #ffd400;
-  --color-accent-hover: #f2c500;
-  --color-on-accent: #171717;
-  --color-gold: #8a6a00;
-  /* Selection and focus */
-  --color-selected: #171717;
-  --color-on-selected: #ffffff;
-  --color-focus: #171717;
-  /* Lines and states */
-  --color-border: #e5e5e5;
-  --color-control: #858585;
-  --color-error: #b42318;
-  --header-height: 64px;
+  --palette-white: #ffffff;
+  --palette-ink: #031c35; /* image 2: dominant navy */
+  --palette-slate: #223f60; /* image 2: lit navy */
+  --palette-steel: #3b79b0; /* image 2: lightest navy */
+  --palette-navy: #062c61; /* image 1: darkest blue */
+  --palette-blue-deep: #024c96; /* image 1: lower-right sweep */
+  --palette-blue-strong: #0c5ca7; /* image 1: upper-right band */
+  --palette-blue: #0167d3; /* image 3: deep field */
+  --palette-blue-mid: #247bc6; /* image 1: dominant wall */
+  --palette-blue-bright: #0285ec; /* image 3: dominant field */
+  --palette-sky: #a2caef; /* image 1: floor */
+  --palette-sky-light: #c3e1f9; /* image 1: glass */
+  --palette-line: #cddef2; /* image 3: soft highlight */
+  --palette-mist: #e5eef9; /* image 3: palest highlight */
+  --palette-frost: #f2f5fa; /* image 1: palest highlight */
+  --palette-yellow: #fed304; /* image 1: dominant yellow */
+  --palette-yellow-deep: #fec903; /* image 1: lower swoosh */
+  --header-height: 72px;
   --motion-control: 160ms;
   --motion-content: 180ms;
   --motion-section: 420ms;
+  --tilt-perspective: 600px;
+  /* Launch loader (AppLoader): fully covering until --loader-hold, then it
+     lifts over --loader-exit. Milliseconds only: motion-runtime.ts reads
+     --loader-hold to start first-load entrances as the loader lifts. */
+  --loader-hold: 1500ms;
+  --loader-exit: 700ms;
   --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (width >= 64rem) {
+  :root {
+    --header-height: 88px;
+  }
+}
+/* Role tokens for the default white canvas. .tone-light restores them for a
+   white island inside a blue band. */
+:root,
+.tone-light {
+  /* Surfaces */
+  --color-page: var(--palette-white);
+  --color-surface: var(--palette-mist);
+  --color-raised: var(--palette-line);
+  /* Product photo stage; photos blend onto it with multiply (white -> stage). */
+  --color-image-surface: var(--palette-frost);
+  /* Text */
+  --color-text: var(--palette-ink);
+  --color-text-muted: var(--palette-slate);
+  --color-placeholder: var(--palette-steel);
+  /* Blue: links, small accents, outlines, selection (>= 4.6:1 on white and
+     on the surface tint). */
+  --color-brand: var(--palette-blue);
+  --color-brand-hover: var(--palette-blue-deep);
+  --color-on-brand: var(--palette-white);
+  /* Yellow: primary-action fill and decoration; never text on white. */
+  --color-accent: var(--palette-yellow);
+  --color-accent-hover: var(--palette-yellow-deep);
+  --color-on-accent: var(--palette-ink);
+  /* Selection and focus */
+  --color-selected: var(--palette-blue);
+  --color-on-selected: var(--palette-white);
+  --color-focus: var(--palette-blue);
+  /* Lines and states */
+  --color-border: var(--palette-line);
+  --color-control: var(--palette-steel);
+  --color-error: #b42318;
 }
 * {
   box-sizing: border-box;
@@ -72,6 +112,54 @@ button:disabled {
 }
 /* Keep shared styles below responsive Tailwind utilities in the cascade. */
 @layer components {
+  /* Blue bands. Re-scoping the role tokens lets the shared utilities and
+     every token-based child adapt without per-component overrides. On a band
+     the accent role turns yellow and the selected state is yellow with ink. */
+  .tone-brand,
+  .tone-navy,
+  .tone-azure {
+    background: var(--color-page);
+    color: var(--color-text);
+    --color-text: var(--palette-white);
+    --color-text-muted: var(--palette-sky-light);
+    --color-placeholder: var(--palette-sky);
+    --color-brand: var(--palette-yellow);
+    --color-brand-hover: var(--palette-white);
+    --color-on-brand: var(--palette-ink);
+    --color-selected: var(--palette-yellow);
+    --color-on-selected: var(--palette-ink);
+    --color-focus: var(--palette-yellow);
+    --color-control: var(--palette-sky);
+  }
+  /* Deep blue: feature bands. */
+  .tone-brand {
+    --color-page: var(--palette-blue-deep);
+    --color-surface: var(--palette-blue-strong);
+    --color-raised: var(--palette-blue-mid);
+    --color-border: var(--palette-blue-mid);
+  }
+  /* Navy: the footer. */
+  .tone-navy {
+    --color-page: var(--palette-navy);
+    --color-surface: var(--palette-blue-deep);
+    --color-raised: var(--palette-blue-strong);
+    --color-border: var(--palette-blue-strong);
+  }
+  /* Vivid blue: photo heroes. White text only; sky and yellow fall below
+     4.5:1 here, so supporting text and the accent role are white. */
+  .tone-azure {
+    --color-page: var(--palette-blue);
+    --color-surface: var(--palette-blue-deep);
+    --color-raised: var(--palette-blue-strong);
+    --color-border: var(--palette-blue-bright);
+    --color-text-muted: var(--palette-white);
+    --color-brand: var(--palette-white);
+    --color-focus: var(--palette-white);
+  }
+  .tone-light {
+    background: var(--color-page);
+    color: var(--color-text);
+  }
   .site-container {
     width: min(100% - 48px, 1320px);
     margin-inline: auto;
@@ -92,10 +180,21 @@ button:disabled {
     letter-spacing: -0.045em;
   }
   .eyebrow {
-    color: var(--color-text-muted);
+    color: var(--color-brand);
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.01em;
+  }
+  /* Decorative yellow tick; yellow carries no meaning on its own. */
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 3px;
+    margin-right: 10px;
+    border-radius: 2px;
+    background: var(--color-accent);
+    vertical-align: middle;
   }
   .copy {
     color: var(--color-text-muted);
@@ -103,23 +202,19 @@ button:disabled {
     line-height: 1.8;
     max-width: 60ch;
   }
-  /* Text links: near-black text, deeper-gold underline as the accent. */
+  /* Text links: semibold in the brand colour, no underline; deeper on hover. */
   .text-link {
     display: inline-flex;
     align-items: center;
     gap: 12px;
     padding-block: 8px;
-    color: var(--color-text);
+    color: var(--color-brand);
     font-size: 14px;
     font-weight: 600;
-    text-decoration: underline;
-    text-decoration-color: var(--color-gold);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
-    transition: text-decoration-color var(--motion-control);
+    transition: color var(--motion-control);
   }
   .text-link:hover {
-    text-decoration-color: var(--color-text);
+    color: var(--color-brand-hover);
   }
   .button-primary,
   .button-secondary {
@@ -137,10 +232,9 @@ button:disabled {
     transition:
       background-color var(--motion-control),
       border-color var(--motion-control),
-      color var(--motion-control),
-      transform var(--motion-control);
+      color var(--motion-control);
   }
-  /* Near-black on bright yellow: 12.5:1 (10.9:1 on the hover tone). */
+  /* Ink on yellow: 11.9:1 (11.1:1 on the hover tone). */
   .button-primary {
     background: var(--color-accent);
     color: var(--color-on-accent);
@@ -150,17 +244,26 @@ button:disabled {
   .button-primary:active {
     background: var(--color-accent-hover);
   }
+  /* Blue outline and text on white; white outline and text on a blue band. */
   .button-secondary {
     background: var(--color-page);
-    border: 1px solid var(--color-text);
+    border: 1px solid var(--color-brand);
+    color: var(--color-brand);
+  }
+  :is(.tone-brand, .tone-navy, .tone-azure) .button-secondary {
+    border-color: var(--color-text);
     color: var(--color-text);
   }
   .button-secondary:hover,
   .button-secondary:active {
     background: var(--color-surface);
   }
-  .button-primary:active,
-  .button-secondary:active {
+  /* Press feedback without JavaScript. Once the motion runtime is running
+     (html[data-motion]) the press and hover springs own the transform. */
+  html:not([data-motion]) :is(.button-primary, .button-secondary) {
+    transition-property: background-color, border-color, color, transform;
+  }
+  html:not([data-motion]) :is(.button-primary, .button-secondary):active {
     transform: scale(0.98);
   }
   .skip-link {
@@ -183,7 +286,7 @@ button:disabled {
   }
   .product-scroll {
     scrollbar-width: thin;
-    scrollbar-color: #bdbdbd transparent;
+    scrollbar-color: var(--palette-sky) transparent;
   }
   /* Photo stage: white photo backgrounds multiply into the stage tone so every
      tile reads as the same surface; white and silver chairs keep their shading. */
@@ -269,7 +372,7 @@ button:disabled {
     transition: opacity var(--motion-content) var(--ease-standard);
   }
   .product-tile .tile-arrow {
-    color: var(--color-gold);
+    color: var(--color-brand);
     font-weight: 600;
   }
   .product-tile:focus-visible .tile-reveal {
@@ -287,10 +390,7 @@ button:disabled {
       opacity: 1;
     }
     .product-tile:hover .tile-name {
-      text-decoration: underline;
-      text-decoration-color: var(--color-gold);
-      text-decoration-thickness: 2px;
-      text-underline-offset: 4px;
+      color: var(--color-brand);
     }
   }
 
@@ -316,7 +416,7 @@ button:disabled {
   .field:focus {
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
-    border-color: var(--color-text);
+    border-color: var(--color-brand);
   }
   /* Shown only after the visitor interacts; the browser supplies the message. */
   .field:user-invalid {
@@ -330,7 +430,8 @@ button:disabled {
     font-size: 13px;
     font-weight: 600;
   }
-  /* Category selector and finder choices. Selected = charcoal with white text. */
+  /* Category selector and finder choices. Selected = blue with white text
+     (yellow with ink text on a blue band). */
   .filter-chip {
     display: inline-flex;
     min-height: 40px;
@@ -349,7 +450,7 @@ button:disabled {
       color var(--motion-control);
   }
   .filter-chip:hover {
-    border-color: var(--color-text);
+    border-color: var(--color-brand);
     background: var(--color-surface);
   }
   .filter-chip[aria-pressed="true"],
@@ -371,19 +472,17 @@ button:disabled {
     font-size: 18px;
     font-weight: 500;
     list-style: none;
-    text-decoration-color: var(--color-gold);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
+    transition: color var(--motion-control);
   }
   .faq-row summary:hover {
-    text-decoration-line: underline;
+    color: var(--color-brand);
   }
   .faq-row summary::-webkit-details-marker {
     display: none;
   }
   .faq-row summary::after {
     content: "+";
-    color: var(--color-gold);
+    color: var(--color-brand);
     font-size: 24px;
     font-weight: 400;
   }
@@ -393,20 +492,145 @@ button:disabled {
   .faq-row p {
     margin-top: 18px;
   }
-  /* Catalogue hero: soft white fade keeps the heading on a quiet area. */
+  /* Catalogue hero: the canvas colour fades out over the photo so the heading
+     sits on a flat area. Follows the tone of the section it is used in. */
+  /* Below md the heading and paragraph end at up to 55% of the photo box and
+     the chair starts at about 57%, so the canvas stays solid to 55%. */
   .catalogue-hero-fade {
     background: linear-gradient(
       90deg,
-      #fff 0%,
-      rgb(255 255 255 / 0.94) 40%,
-      rgb(255 255 255 / 0) 68%
+      var(--color-page) 55%,
+      transparent 66%
     );
   }
   @media (width >= 48rem) {
     .catalogue-hero-fade {
-      background: linear-gradient(90deg, #fff 0%, rgb(255 255 255 / 0) 32%);
+      background: linear-gradient(
+        90deg,
+        var(--color-page) 0%,
+        transparent 46%
+      );
     }
   }
+  /* ---- Motion (contract: docs/ai-development/motion.md) ---- */
+
+  /* Reading progress bar, driven by ScrollProgress. Decorative. */
+  .scroll-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: 4px;
+    transform-origin: 0 50%;
+    background: linear-gradient(
+      90deg,
+      var(--color-brand),
+      var(--color-accent)
+    );
+    pointer-events: none;
+  }
+  /* Product tilt (Tilt). The stage supplies the viewing distance; the layer
+     repaints the stage background so multiply-blended photos keep blending
+     into the stage tone while the layer is transformed. */
+  :has(> .tilt-layer) {
+    perspective: var(--tilt-perspective);
+  }
+  .tilt-layer {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background: inherit;
+    transform-origin: 50% 60%;
+  }
+  /* Hero parallax (Parallax): the photo fills a layer that drifts on scroll. */
+  .parallax-layer {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
+  /* First-paint entrances. CSS only, so they start with the first frame and
+     need no JavaScript; transform only, so text is never semi-transparent.
+     Fill is backwards only: once finished the element is back to normal
+     (no lingering stacking context on sticky columns or blended photos). */
+  /* On a load that shows the launch loader they wait for it to lift (the
+     curtain starts slowly, so they begin 150ms into the lift). */
+  html:not([data-intro="skip"]) {
+    --intro-start: calc(var(--loader-hold) + 150ms);
+  }
+  .intro-rise {
+    animation: intro-rise 900ms var(--ease-emphasized) backwards;
+    animation-delay: calc(var(--intro-start, 0ms) + var(--intro-delay, 0ms));
+  }
+  .intro-settle {
+    animation: intro-settle 1800ms var(--ease-emphasized) backwards;
+    animation-delay: var(--intro-start, 0ms);
+  }
+  @keyframes intro-rise {
+    from {
+      transform: translateY(56px);
+    }
+  }
+  @keyframes intro-settle {
+    from {
+      transform: scale(1.16);
+    }
+  }
+  /* Arrows in links and buttons step forward on hover. */
+  :is(.text-link, .button-primary, .button-secondary)
+    > span[aria-hidden="true"] {
+    display: inline-block;
+    transition: transform 320ms var(--ease-emphasized);
+  }
+  :is(.text-link, .button-primary, .button-secondary):hover
+    > span[aria-hidden="true"] {
+    transform: translateX(6px);
+  }
+  /* Chip group with a gliding selection pill (SeatFinder). The pill paints
+     the selected colour, so the selected chip itself goes transparent.
+     data-glide is set by script only after the pill has been positioned. */
+  .chip-glider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 6px;
+    background: var(--color-selected);
+    pointer-events: none;
+  }
+  [data-glide] .filter-chip[aria-pressed="true"],
+  [data-glide] .filter-chip[aria-pressed="true"]:hover {
+    border-color: transparent;
+    background: transparent;
+  }
+  /* Header gains a shadow as the page scrolls (scroll-driven, no JavaScript). */
+  @keyframes header-elevate {
+    to {
+      box-shadow: 0 10px 30px -18px rgb(3 28 53 / 0.45);
+    }
+  }
+  @supports (animation-timeline: scroll()) {
+    .site-header {
+      animation: header-elevate linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 160px;
+    }
+  }
+  /* FAQ rows open and close smoothly where the browser can size to content. */
+  @supports (interpolate-size: allow-keywords) {
+    .faq-row {
+      interpolate-size: allow-keywords;
+    }
+    .faq-row::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition-property: block-size, content-visibility;
+      transition-duration: 320ms;
+      transition-timing-function: var(--ease-emphasized);
+      transition-behavior: allow-discrete;
+    }
+    .faq-row[open]::details-content {
+      block-size: auto;
+    }
+  }
+
   ::view-transition {
     pointer-events: none;
   }
@@ -436,6 +660,14 @@ button:disabled {
     }
     .product-tile .tile-photo {
       transform: none !important;
+    }
+    .tilt-layer,
+    .parallax-layer {
+      transform: none !important;
+    }
+    .intro-rise,
+    .intro-settle {
+      animation: none !important;
     }
     ::view-transition-old(*),
     ::view-transition-new(*),

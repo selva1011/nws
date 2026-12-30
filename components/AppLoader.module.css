@@ -1,0 +1,327 @@
+/* Launch loader (AppLoader). Pure CSS: every animation runs once from first
+   paint, so the overlay can never get stuck.
+
+   Timeline (ms from first paint)          delay  duration  ends
+     plinth top settles                        0      320    320
+     castors drop, left / middle / right  60/130/200   340  400/470/540
+     plinth underglow draws (progress)       160      900   1060
+     star base unfolds from the hub          300      300    600
+     gas lift rises                          420      260    680
+     seat and back sweep on in one stroke    500      440    940
+     armrest rises                           740      280   1020
+     yellow cushion drops (lands at 1008)    800      400   1200
+     seat dips under the cushion            1010      190   1200
+     hold, fully covering                   until --loader-hold (1500)
+     curtain lifts                          --loader-hold, over --loader-exit (700)
+
+   Animation longhands are used throughout, so every keyframe name is a plain
+   `animation-name` value for CSS Modules to scope, never mixed with var(). */
+
+.root {
+  /* Blues with no fill role token; same values as the palette primitives. */
+  --mark-deep: #024c96; /* blue-deep: star base and gas lift */
+  --mark-navy: #062c61; /* navy: castors and armrest */
+  --mark-size: clamp(112px, 24vmin, 152px);
+  --mark-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* overshoots, then settles */
+  /* The curtain's hem repeats the plinth: a white dome with a yellow rim. */
+  --hem-bulge: clamp(40px, min(9vh, 12vw), 96px);
+  --hem-rim: clamp(14px, min(3.5vh, 5vw), 36px);
+
+  position: fixed;
+  inset: 0;
+  z-index: 90; /* below the skip link (100) */
+  display: grid;
+  place-items: center;
+  background: var(--color-page);
+  pointer-events: none;
+
+  animation-name: curtain-lift;
+  animation-duration: var(--loader-exit, 700ms);
+  animation-delay: var(--loader-hold, 1500ms);
+  animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1);
+  animation-fill-mode: forwards;
+}
+
+/* The hem hangs below the viewport until the curtain lifts. */
+.root::before,
+.root::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.root::before {
+  height: calc(var(--hem-bulge) + var(--hem-rim));
+  background: var(--color-accent);
+}
+.root::after {
+  height: var(--hem-bulge);
+  background: var(--color-page);
+}
+
+.mark {
+  display: block;
+  width: var(--mark-size);
+  height: var(--mark-size);
+  overflow: visible;
+
+  /* Falls behind the curtain and fades while the page appears. */
+  animation-name: mark-leave;
+  animation-duration: calc(var(--loader-exit, 700ms) * 0.55);
+  animation-delay: var(--loader-hold, 1500ms);
+  animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
+  animation-fill-mode: forwards;
+}
+
+/* ---- Paint ---- */
+.rim {
+  stroke: var(--color-accent);
+}
+.disc {
+  fill: var(--color-raised);
+}
+.legs {
+  stroke: var(--mark-deep);
+}
+.column {
+  fill: var(--mark-deep);
+}
+.castor {
+  fill: var(--mark-navy);
+}
+.arm {
+  stroke: var(--mark-navy);
+}
+.shell {
+  stroke: var(--color-brand);
+}
+.cushion {
+  fill: var(--color-accent);
+}
+
+/* ---- Assembly ----
+   Starting states live only in the keyframes (fill-mode backwards), so a part
+   is back to its plain drawn state once its animation has finished. Lengths
+   inside the SVG are viewBox units, so the motion scales with the mark. */
+.rim,
+.disc,
+.legs,
+.column,
+.castor,
+.upper,
+.arm,
+.shell,
+.cushion {
+  animation-fill-mode: backwards;
+}
+.disc,
+.legs,
+.column,
+.castor,
+.arm,
+.cushion {
+  transform-box: fill-box;
+}
+
+.disc {
+  transform-origin: 50% 50%;
+  animation-name: disc-in;
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.castor {
+  transform-origin: 50% 100%; /* where it meets the plinth */
+  animation-name: castor-drop;
+  animation-duration: 340ms;
+  animation-delay: 60ms;
+}
+.castorMid {
+  animation-delay: 130ms;
+}
+.castorFar {
+  animation-delay: 200ms;
+}
+
+.rim {
+  animation-name: stroke-draw;
+  animation-duration: 900ms;
+  animation-delay: 160ms;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
+}
+
+.legs {
+  transform-origin: 50% 0%; /* the hub */
+  animation-name: legs-unfold;
+  animation-duration: 300ms;
+  animation-delay: 300ms;
+  animation-timing-function: var(--mark-spring);
+}
+
+.column {
+  transform-origin: 50% 100%;
+  animation-name: part-rise;
+  animation-duration: 260ms;
+  animation-delay: 420ms;
+  animation-timing-function: var(--mark-spring);
+}
+
+.shell {
+  animation-name: stroke-draw;
+  animation-duration: 440ms;
+  animation-delay: 500ms;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.arm {
+  transform-origin: 50% 100%; /* its foot on the seat */
+  animation-name: part-rise;
+  animation-duration: 280ms;
+  animation-delay: 740ms;
+  animation-timing-function: var(--mark-spring);
+}
+
+.cushion {
+  transform-origin: 50% 100%; /* squashes against the seat */
+  animation-name: cushion-drop;
+  animation-duration: 400ms;
+  animation-delay: 800ms;
+}
+
+/* Seat, back, armrest and cushion sink a little when the cushion lands. */
+.upper {
+  animation-name: seat-settle;
+  animation-duration: 190ms;
+  animation-delay: 1010ms;
+}
+
+@keyframes disc-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.35);
+  }
+}
+
+@keyframes castor-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.6, 0.6);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.55);
+  }
+  20% {
+    opacity: 1;
+  }
+  55% {
+    transform: translateY(0) scale(1.18, 0.8);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  78% {
+    transform: translateY(-1.5px) scale(0.95, 1.06);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+/* Both stroked paths carry pathLength="100". The gap is longer than the path
+   and the offset starts past it, so no round cap shows before the stroke. */
+@keyframes stroke-draw {
+  from {
+    stroke-dasharray: 100px 120px;
+    stroke-dashoffset: 104px;
+  }
+  to {
+    stroke-dasharray: 100px 120px;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes legs-unfold {
+  from {
+    opacity: 0;
+    transform: scale(0.1, 0.4);
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+/* Gas lift and armrest grow up from their foot. */
+@keyframes part-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scaleY(0.2);
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+@keyframes cushion-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px) rotate(-7deg) scale(1, 1);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.55);
+  }
+  18% {
+    opacity: 1;
+  }
+  52% {
+    transform: translateY(0) rotate(0deg) scale(1.07, 0.8);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  74% {
+    transform: translateY(-1.2px) rotate(0deg) scale(0.98, 1.07);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1, 1);
+  }
+}
+
+@keyframes seat-settle {
+  0% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  35% {
+    transform: translateY(2.2px);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  70% {
+    transform: translateY(-0.6px);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* ---- Exit ---- */
+@keyframes curtain-lift {
+  to {
+    transform: translateY(calc(-100% - var(--hem-bulge) - var(--hem-rim)));
+    visibility: hidden;
+  }
+}
+
+@keyframes mark-leave {
+  to {
+    opacity: 0;
+    transform: translateY(18px) scale(0.86);
+  }
+}
+
+/* ---- Never shown ---- */
+/* Repeat loads in the same browser session (set by the layout's inline script). */
+:global(html[data-intro="skip"]) .root {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    display: none;
+  }
+}

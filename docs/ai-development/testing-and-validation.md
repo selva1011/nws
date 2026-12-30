@@ -2,6 +2,8 @@
 
 Validation for the **2026-11-19 white showroom session** (white/charcoal/yellow palette, rebuilt catalogue, framed display photos, detail-page changes; logo artwork stays removed). Results replace the earlier dark-theme snapshot. Source checks and HTTP responses do not prove email delivery, assistive-technology compatibility or cross-browser rendering.
 
+**2026-12-30 motion work: not validated.** No lint, type-check, build, unit, e2e or browser check has been run since the motion system was added, so every result below predates it (U06). The constraints that motion must respect to keep these suites valid are listed in [Motion](motion.md#rules-that-keep-the-tests-valid).
+
 ## Automated test suites (added 2026-11-19)
 
 | Command | What it runs |
@@ -76,7 +78,7 @@ Calculated from sRGB token values; full table in [Design system](design-system.m
 |---|---|
 | Touch | Real-device one-tap navigation and finger swipe (one-tap is now covered by Playwright touch emulation on Pixel 7 and iPhone 15; swipe by unit tests only) |
 | Browsers/devices | Branded Safari/Chrome on real iOS/Android devices (engines are covered by Playwright WebKit/Firefox/Chromium), 200% zoom, forced colours |
-| Motion | Reduced motion is covered by Playwright media emulation, not by toggling the OS setting |
+| Motion | Reduced motion is covered by Playwright media emulation for the tile hover only, not by toggling the OS setting. The 2026-12-30 motion system has no test or browser coverage yet (U06) |
 | Accessibility | Screen-reader pass, full WCAG audit |
 | Production | Owner verifies phone/email (the number looks like a placeholder), hosted image availability and actual sending |
 

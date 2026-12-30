@@ -76,7 +76,7 @@ test("mobile menu opens, marks the current page and closes with Escape", async (
   const trigger = page.getByRole("button", { name: "Open menu" });
   await trigger.tap();
   const menu = page.getByRole("navigation", { name: "Mobile navigation" });
-  await expect(menu.getByRole("link", { name: /Seating/ })).toHaveAttribute("aria-current", "page");
+  await expect(menu.getByRole("button", { name: /Seating/ })).toHaveAttribute("aria-current", "page");
   await page.keyboard.press("Escape");
   await expect(menu).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();

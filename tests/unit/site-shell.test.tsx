@@ -39,7 +39,7 @@ describe("Header", () => {
     await user.click(trigger);
     expect(trigger).toHaveAttribute("aria-expanded", "true");
     const menu = screen.getByRole("navigation", { name: "Mobile navigation" });
-    within(menu).getByRole("link", { name: /Contact/ }).focus();
+    within(menu).getByRole("button", { name: /Contact/ }).focus();
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("navigation", { name: "Mobile navigation" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Open menu" })).toHaveFocus();

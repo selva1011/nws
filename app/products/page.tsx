@@ -39,20 +39,24 @@ export default function Products() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      {/* Wide, shallow hero: photo on the right, heading on its quiet side. */}
-      <section className="relative isolate overflow-hidden border-b border-[var(--color-border)]">
-        <div className="absolute inset-y-0 right-0 -z-10 w-full md:w-[66%]">
+      {/* Wide, shallow vivid-blue hero (tone-azure, white text): the task
+          chair photo sits on the right and fades into the flat blue canvas
+          behind the heading. The width caps keep the photo box near 2:1 at
+          every breakpoint so the chair is never cut in half. The photo box
+          clips so the first-paint settle never shows past its left edge. */}
+      <section className="tone-azure relative isolate overflow-hidden">
+        <div className="absolute inset-y-0 right-0 -z-10 w-full max-w-[420px] overflow-hidden sm:max-w-[540px] md:w-[66%] md:max-w-[860px]">
           <Image
-            src="/images/nws-hero.png"
+            src="/images/task-chair-banner.png"
             alt=""
             fill
             preload
             sizes="(max-width: 767px) 100vw, 66vw"
-            className="object-cover object-[84%_82%] md:object-[50%_80%]"
+            className="intro-settle object-cover object-[100%_45%] md:object-[100%_60%]"
           />
           <div aria-hidden="true" className="catalogue-hero-fade absolute inset-0" />
         </div>
-        <div className="site-container flex h-[188px] flex-col justify-center sm:h-[240px] md:h-[300px] lg:h-[340px]">
+        <div className="site-container intro-rise flex h-[188px] flex-col justify-center sm:h-[240px] md:h-[300px] lg:h-[340px]">
           <h1 className="max-w-[11ch] text-[clamp(26px,4.2vw,56px)] font-semibold leading-[1.04] tracking-[-0.045em] md:max-w-[14ch]">
             A seat for your kind of work.
           </h1>

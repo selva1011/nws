@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import type { PRODUCTS } from "@/app/products/catalogue";
+import Tilt from "@/components/Tilt";
 
 // Catalogue tile. The whole tile is a link; the reveal line is always laid out
 // (opacity only) so hover/focus never moves neighbouring tiles.
@@ -17,6 +18,7 @@ export default function ProductCard({
       href={`/products/${product.slug}`}
       id={`p-${product.slug}`}
       data-product={product.slug}
+      data-tilt-root
       className="product-tile"
     >
       <ViewTransition
@@ -25,13 +27,15 @@ export default function ProductCard({
         default="none"
       >
         <span className="tile-stage product-stage block">
-          <Image
-            src={product.display}
-            alt=""
-            fill
-            sizes={sizes}
-            className="tile-photo"
-          />
+          <Tilt>
+            <Image
+              src={product.display}
+              alt=""
+              fill
+              sizes={sizes}
+              className="tile-photo"
+            />
+          </Tilt>
         </span>
       </ViewTransition>
       <span className="tile-name">{product.title}</span>
