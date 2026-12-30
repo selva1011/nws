@@ -34,6 +34,22 @@ test("every product page renders with its model, enquiry and call links", async 
   }
 });
 
+test("no arrow characters, and no white area past the end of the page", async ({ page }) => {
+  for (const route of ["/", "/products", "/products/oslo-hb", "/contact"]) {
+    await page.goto(route);
+    // Phones draw some arrow characters as emoji.
+    expect(await page.locator("body").innerText(), route).not.toMatch(/[\u2190-\u21ff\u2039\u203a]/);
+    const end = await page.evaluate(() => {
+      const style = getComputedStyle(document.documentElement);
+      return {
+        overscroll: style.overscrollBehaviorY,
+        sameAsFooter: style.backgroundColor === getComputedStyle(document.querySelector("footer")!).backgroundColor,
+      };
+    });
+    expect(end, route).toEqual({ overscroll: "none", sameAsFooter: true });
+  }
+});
+
 test("unknown products return 404", async ({ page }) => {
   const response = await page.goto("/products/not-a-chair");
   expect(response?.status()).toBe(404);

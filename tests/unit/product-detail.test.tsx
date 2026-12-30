@@ -48,32 +48,27 @@ const photo = (n: number) => ({
 describe("ProductGallery", () => {
   const status = () => document.getElementById("gallery-status")!.textContent;
 
-  it("shows a single photo without thumbnails or arrows", () => {
+  it("shows a single photo without thumbnails", () => {
     render(<ProductGallery slug="x" name="Chair" images={[photo(1)]} />);
     expect(screen.queryByRole("group")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Next photo" })).not.toBeInTheDocument();
     expect(status()).toContain("Original catalogue photo");
   });
 
   it("toggles zoom with an accessible pressed state", async () => {
     render(<ProductGallery slug="x" name="Chair" images={[photo(1)]} />);
-    const stage = screen.getByRole("button", { name: /Zoom in on Chair/ });
+    const stage = screen.getByRole("button", { name: /Zoom image: Chair/ });
     await userEvent.click(stage);
     expect(stage).toHaveAttribute("aria-pressed", "true");
-    expect(stage).toHaveAccessibleName(/Zoom out of Chair/);
+    expect(stage).toHaveAccessibleName(/Zoom out: Chair/);
   });
 
-  it("navigates multiple photos with buttons, keys, thumbnails and swipe", async () => {
+  it("navigates multiple photos with keys, thumbnails and swipe", async () => {
     const user = userEvent.setup();
     render(<ProductGallery slug="x" name="Chair" images={[photo(1), photo(2), photo(3)]} />);
-    await user.click(screen.getByRole("button", { name: "Next photo" }));
-    expect(status()).toContain("Photo 2 of 3");
-    await user.click(screen.getByRole("button", { name: "Previous photo" }));
-    await user.click(screen.getByRole("button", { name: "Previous photo" }));
-    expect(status()).toContain("Photo 3 of 3"); // wraps
-
-    const stage = screen.getByRole("button", { name: /Zoom in on Chair/ });
+    const stage = screen.getByRole("button", { name: /Zoom image: Chair/ });
     stage.focus();
+    await user.keyboard("{ArrowLeft}");
+    expect(status()).toContain("Photo 3 of 3"); // wraps
     await user.keyboard("{ArrowRight}");
     expect(status()).toContain("Photo 1 of 3");
     await user.keyboard("{End}");

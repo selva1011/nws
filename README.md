@@ -56,7 +56,7 @@ The design is a white seating showroom with blue and yellow used throughout (pal
 
 Pages and page-local content live in `app/`; shared components live in `components/`; images live in `public/`. The root layout owns navigation and footer. No database, CMS, authentication, or checkout is implemented.
 
-**Enquiries use a WhatsApp or email handoff:** the form opens WhatsApp with the enquiry typed in, or shows a draft to email or copy. Visitors press send themselves. There is no automatic delivery or storage. The legacy contact API remains public and logs only; the UI does not call it. Existing phone/email details need owner verification before launch. See the [prioritized issue register](docs/ai-development/known-issues.md).
+**Enquiries use a WhatsApp or email handoff:** the form opens WhatsApp with the enquiry typed in, or shows a draft to email or copy. Visitors press send themselves. There is no automatic delivery or storage. The legacy contact API validates and answers 501; the UI does not call it. Existing phone/email details need owner verification before launch. See the [prioritized issue register](docs/ai-development/known-issues.md).
 
 ## Repository documentation
 

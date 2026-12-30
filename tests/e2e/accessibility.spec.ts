@@ -19,8 +19,6 @@ test.beforeEach(async ({}, testInfo) => {
 
 for (const route of [...MARKETING_ROUTES, "/products?type=Sofa", "/products/visitor-3-seater-sky-sofa"]) {
   test(`no WCAG 2.2 AA violations on ${route}`, async ({ page }) => {
-    // Gallery zoom button: visible "+ Zoom image" is not in its accessible name.
-    test.fail(route.startsWith("/products/"), "Known issue K23: label-content-name-mismatch (WCAG 2.5.3)");
     await page.goto(route);
     await page.waitForLoadState("networkidle");
     expect(await scan(page)).toEqual([]);
@@ -41,5 +39,8 @@ test("no violations with the mobile menu open", async ({ page }, testInfo) => {
   test.skip(!testInfo.project.use.hasTouch, "Menu button is shown below the lg breakpoint");
   await page.goto("/products");
   await page.getByRole("button", { name: "Open menu" }).tap();
+  // The button cross-fades from blue to yellow; scan the finished colours.
+  await expect(page.getByRole("button", { name: "Close menu" })).toHaveCSS("background-color", "rgb(254, 211, 4)");
+  await expect(page.getByRole("button", { name: "Close menu" })).toHaveCSS("color", "rgb(3, 28, 53)");
   expect(await scan(page)).toEqual([]);
 });

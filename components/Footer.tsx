@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ORDERS_CONTACT, SALES_CONTACT, whatsappHref } from "./contact-details";
+import { SALES_CONTACT, whatsappHref } from "./contact-details";
 import PhoneNumber from "./PhoneNumber";
 
 const footerLink = "hover:text-[var(--color-brand)]";
@@ -22,7 +22,7 @@ export default function Footer() {
             href="/quote"
             className="button-primary shrink-0 self-start sm:hidden"
           >
-            Let’s plan your seating <span aria-hidden="true">↗</span>
+            Let’s plan your seating
           </Link>
         </div>
         <div className="grid gap-x-12 gap-y-8 py-9 sm:grid-cols-2 sm:gap-y-10 sm:py-12 lg:grid-cols-[1.3fr_1.2fr_auto] lg:gap-x-24">
@@ -78,21 +78,17 @@ export default function Footer() {
               >
                 Chat on WhatsApp
               </a>
-              {[SALES_CONTACT, ORDERS_CONTACT].map(({ name, role, phone, tel }) => (
-                <a
-                  key={tel}
-                  href={tel}
-                  className={`inline-block py-1 ${footerLink}`}
-                >
-                  <span className="block text-lg font-bold leading-snug text-[var(--color-brand)]">
-                    {name}
-                  </span>
-                  <span className="block font-medium">{role}</span>
-                  <span className="block text-base">
-                    <PhoneNumber phone={phone} />
-                  </span>
-                </a>
-              ))}
+              <a
+                href={SALES_CONTACT.tel}
+                className={`inline-block py-1 ${footerLink}`}
+              >
+                <span className="block text-lg font-bold leading-snug text-[var(--color-brand)]">
+                  {SALES_CONTACT.name}
+                </span>
+                <span className="block text-base">
+                  <PhoneNumber phone={SALES_CONTACT.phone} />
+                </span>
+              </a>
             </address>
           </div>
         </div>

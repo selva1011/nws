@@ -45,7 +45,7 @@ Repository: `selva1011/nws`. Intended production domain: `nwsworkspace.com`.
 
 ## Stack and structure
 
-- Next.js **16.3.0**, App Router; React/React DOM **19.2.8**; TypeScript strict mode.
+- Next.js **16.4.6**, App Router; React/React DOM **19.2.8**; TypeScript strict mode.
 - Tailwind **v4** via `@tailwindcss/postcss`; inline styles for many brand/size values.
 - **npm only**. Exact installed/locked versions and runtime snapshot: [AI context](docs/ai-development/ai-context.md).
 - `app/`: pages, root layout, global CSS, metadata, one POST route.
@@ -69,7 +69,7 @@ Repository: `selva1011/nws`. Intended production domain: `nwsworkspace.com`.
 - Keep the brand name as text ("Node Workspace Solutions"); the logo artwork is no longer displayed. Keep original product images unmodified in `public/products images/`; show the framed copies from `public/product-display/` (regenerate with `scripts/frame-product-photos.swift`).
 - Role-based `--color-*` tokens are defined in globals.css; the `--palette-*` primitives beneath them are not used in components. Reuse the role tokens and the shared button/field/chip/grid/tile utilities; do not restore superseded palettes.
 - Use `next/image` for new images; preserve current paths including `/products images/`. Check installed image docs before new configuration.
-- Enquiries reuse ContactForm's flow: send through WhatsApp, or review → WhatsApp/email draft/copy. Phone numbers and WhatsApp links come from `components/contact-details.ts` only. Draft preparation is not delivery; never claim receipt or reset an unsent enquiry. The legacy public API only logs and has no current UI caller.
+- Enquiries reuse ContactForm's flow: send through WhatsApp, or review → WhatsApp/email draft/copy. Phone numbers and WhatsApp links come from `components/contact-details.ts` only. Draft preparation is not delivery; never claim receipt or reset an unsent enquiry. The legacy public API validates, answers 501 and has no UI caller.
 - No new visual behavior, copy, or user flow unless authorized by the task. Follow [Frontend quality](docs/ai-development/frontend-guidelines.md).
 
 ## Scope and safety

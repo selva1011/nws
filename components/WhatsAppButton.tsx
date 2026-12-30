@@ -1,3 +1,6 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { whatsappHref } from "./contact-details";
 
 // The path only, so it can sit inside another icon frame.
@@ -19,8 +22,14 @@ export function WhatsAppIcon() {
   );
 }
 
-// Floating on every page, below the header and the mobile menu (z-40, z-50).
+// These pages have their own WhatsApp buttons, which the floating one would
+// cover on phones.
+const HIDDEN_ON = ["/contact", "/quote"];
+
+// Floating on the other pages, below the header and the mobile menu (z-40, z-50).
 export default function WhatsAppButton() {
+  const pathname = usePathname();
+  if (HIDDEN_ON.includes(pathname)) return null;
   return (
     <aside
       aria-label="WhatsApp"

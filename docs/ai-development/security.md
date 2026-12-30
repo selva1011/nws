@@ -8,15 +8,13 @@ All pages are public. No application authentication, session, account, database,
 
 [ContactForm](../../components/ContactForm.tsx) keeps personal input in local browser fields/state. It prepares a plain-text draft; the visitor explicitly chooses an encoded mailto link or clipboard action. Preparing a draft does not call the legacy API. No analytics or persistence receives these form values. Input is not embedded in site query strings. Clipboard access can fail; a selectable textarea provides the fallback.
 
-[Quote](../../app/quote/page.tsx) reads untrusted `models` query input, limits it to three comma-separated IDs and resolves them against the local catalogue. Unknown IDs are ignored. Only catalogue-owned names reach the form. JSX renders text safely. JSON-LD uses JSON.stringify and escapes `<`; the presence of structured-data scripts is not arbitrary HTML rendering.
+[Quote](../../app/quote/page.tsx) reads untrusted `models` query input, resolves the comma-separated IDs against the local catalogue and keeps at most three. Unknown IDs are ignored. Only catalogue-owned names reach the form. JSX renders text safely. JSON-LD uses JSON.stringify and escapes `<`; the presence of structured-data scripts is not arbitrary HTML rendering.
 
 Mounted images are local next/image assets. No new remote image host, font service, provider credential or environment variable was introduced. Existing phone/email ownership remains unverified.
 
 ## Legacy endpoint remains public
 
-[POST /api/contact](../../app/api/contact/route.ts) has no current UI caller, but remains independently reachable. It accepts JSON, checks required-field truthiness and logs name/email/phone/message. It does not validate types, bound lengths, trim values, send email or store leads. Malformed JSON is treated as 500. No application rate limiting, CAPTCHA or body limit is implemented; hosting protections are unknown.
-
-The redesigned frontend does not fix or secure this endpoint. Log access/retention/downstream forwarding are unknown. Never use real customer data in smoke tests. The endpoint is recorded in [Known issues](known-issues.md) for a deliberate retire-or-implement decision.
+[POST /api/contact](../../app/api/contact/route.ts) has no UI caller but remains reachable. Since 2026-12-30 it rejects bodies over 20,000 characters, malformed JSON and invalid, oversized or non-string fields with 400, and answers 501 to valid ones. It never logs, stores or sends what was submitted. The size check runs after the body is read, and there is no rate limit or CAPTCHA; hosting protections are unknown. Tests: `tests/unit/contact-api.test.ts`.
 
 ## Future integration rules
 

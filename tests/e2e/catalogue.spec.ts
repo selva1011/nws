@@ -59,7 +59,7 @@ test("category selection updates the URL and Back/Forward restore filter and scr
   await page.goBack();
   await expect(page).toHaveURL(/\/products\?type=Task$/);
   await expect.poll(() => page.evaluate(() => Math.round(window.scrollY)), { message: "scroll restored on Back" }).toBe(tileY);
-  await page.waitForTimeout(500); // pause like a visitor (rapid double-Back: K21)
+  await page.waitForTimeout(500); // pause like a visitor before going back again
 
   await page.goBack();
   await expect(page).toHaveURL(/\/products$/);
@@ -88,8 +88,11 @@ test("hover lifts the chair and reveals detail without moving neighbours", async
         return [r.x, r.y, r.width, r.height].map(Math.round).join(",");
       }),
     );
-  const before = await rects();
+  await waitForHydration(page, "#collection");
   const tile = page.locator("#p-805-mesh");
+  // hover() scrolls a partly hidden tile into view; do that before measuring.
+  await tile.scrollIntoViewIfNeeded();
+  const before = await rects();
   await tile.hover();
   await expect(tile.locator(".tile-reveal")).toHaveCSS("opacity", "1");
   await expect(tile.locator(".tile-reveal")).toContainText("Mesh Chair");
@@ -151,12 +154,7 @@ test("phones get a shallow hero and two columns", async ({ page }, testInfo) => 
 
 test("page navigation does not animate the scroll", async ({ page }, testInfo) => {
   test.skip(!isProject(testInfo, "chromium"), "Configuration check runs once");
-  // K21: the site sets `html { scroll-behavior: smooth }`. Next.js 16 no longer
-  // overrides it during navigation unless <html data-scroll-behavior="smooth">
-  // is present, so opening a product animates up from the catalogue position
-  // and a quick Back can land near the top (observed in Chromium, Firefox,
-  // mobile Chrome and mobile Safari).
-  test.fail(true, "Known issue K21: global smooth scroll without data-scroll-behavior");
+  // Next.js only skips the smooth scroll on navigation when <html> opts in.
   await page.goto("/products");
   const config = await page.evaluate(() => ({
     smooth: getComputedStyle(document.documentElement).scrollBehavior === "smooth",
@@ -166,14 +164,9 @@ test("page navigation does not animate the scroll", async ({ page }, testInfo) =
 });
 
 test("choosing a category just below the top keeps the scroll position", async ({ page }, testInfo) => {
-  // A common laptop size; at 1440×900 every engine passes.
+  // A common laptop size. The router used to jump to the top here at times, so
+  // the filter updates the URL itself (CatalogueBrowser).
   if (!isTouch(testInfo)) await page.setViewportSize({ width: 1280, height: 720 });
-  // K29 (intermittent): Next 16.3's router sometimes scrolls the page segment
-  // into view (React Fragment scrollIntoView) despite scroll={false}, jumping
-  // to the top. Seen in Chromium (1280×720), mobile Chrome and WebKit (Safari
-  // 1280×720 profile); never in Firefox. Timing-dependent, so not a gate —
-  // remove fixme after upgrading Next.js and re-check with --repeat-each=5.
-  test.fixme(true, "Known issue K29: intermittent jump to top on category change");
   await page.goto("/products");
   await waitForHydration(page, "#collection");
   await scrollToY(page, 150);

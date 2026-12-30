@@ -19,6 +19,27 @@ export default function CatalogueBrowser() {
     if (id.startsWith("p-")) document.getElementById(id)?.scrollIntoView();
   }, []);
 
+  // A category link only changes the filter on this page. The router can jump
+  // to the top even with scroll={false} (docs: known issue K29), so a plain
+  // click updates the URL directly; useSearchParams follows it. Clicks that
+  // open a new tab or window stay with the browser.
+  function chooseCategory(event: MouseEvent<HTMLDivElement>) {
+    const link = (event.target as HTMLElement).closest("a");
+    if (
+      !link ||
+      link.pathname !== window.location.pathname ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    event.preventDefault();
+    if (link.href !== window.location.href)
+      window.history.pushState(null, "", link.href);
+  }
+
   function rememberPosition(event: MouseEvent<HTMLDivElement>) {
     const tile = (event.target as HTMLElement).closest<HTMLAnchorElement>(
       "a[data-product]",
@@ -38,7 +59,12 @@ export default function CatalogueBrowser() {
   }
 
   return (
-    <div onClickCapture={rememberPosition}>
+    <div
+      onClickCapture={(event) => {
+        rememberPosition(event);
+        chooseCategory(event);
+      }}
+    >
       <CatalogueView active={active} />
     </div>
   );

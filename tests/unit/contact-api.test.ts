@@ -11,10 +11,7 @@ const post = (body: unknown) =>
     }),
   );
 
-// Known issue K22: the legacy endpoint has no schema validation, logs
-// personal data and reports success without delivering anything. These
-// assertions describe the expected behaviour and are marked `it.fails` until
-// the endpoint is fixed or retired.
+// The endpoint validates, never logs personal data and never claims delivery.
 describe("legacy POST /api/contact", () => {
   it("rejects missing required fields", async () => {
     vi.spyOn(console, "log").mockImplementation(() => {});
@@ -22,18 +19,18 @@ describe("legacy POST /api/contact", () => {
     expect(response.status).toBe(400);
   });
 
-  it.fails("returns 400 (not 500) for a malformed JSON body", async () => {
+  it("returns 400 (not 500) for a malformed JSON body", async () => {
     const response = await post("{not json");
     expect(response.status).toBe(400);
   });
 
-  it.fails("rejects an invalid email address", async () => {
+  it("rejects an invalid email address", async () => {
     vi.spyOn(console, "log").mockImplementation(() => {});
     const response = await post({ name: "A", email: "not-an-email", message: "Hi" });
     expect(response.status).toBe(400);
   });
 
-  it.fails("rejects non-string and oversized values", async () => {
+  it("rejects non-string and oversized values", async () => {
     vi.spyOn(console, "log").mockImplementation(() => {});
     const typed = await post({ name: { $ne: 1 }, email: ["x"], message: 42 });
     expect(typed.status).toBe(400);
@@ -41,13 +38,13 @@ describe("legacy POST /api/contact", () => {
     expect(huge.status).toBe(400);
   });
 
-  it.fails("does not write submitted personal data to the server log", async () => {
+  it("does not write submitted personal data to the server log", async () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => {});
     await post({ name: "Test Visitor", email: "visitor@example.test", message: "Hello" });
     expect(JSON.stringify(log.mock.calls)).not.toContain("visitor@example.test");
   });
 
-  it.fails("does not report success when nothing is delivered or stored", async () => {
+  it("does not report success when nothing is delivered or stored", async () => {
     vi.spyOn(console, "log").mockImplementation(() => {});
     const response = await post({ name: "Test Visitor", email: "visitor@example.test", message: "Hello" });
     const body = await response.json();

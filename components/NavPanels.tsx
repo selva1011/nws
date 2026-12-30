@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import * as m from "motion/react-m";
-import { ORDERS_CONTACT, SALES_CONTACT, whatsappHref } from "./contact-details";
+import { SALES_CONTACT, whatsappHref } from "./contact-details";
 import { SPRING_MENU } from "./motion-presets";
 import PhoneNumber, { PhoneGlyph } from "./PhoneNumber";
 import { WhatsAppGlyph } from "./WhatsAppButton";
@@ -65,15 +65,7 @@ const methods: {
   {
     label: <PhoneNumber phone={SALES_CONTACT.phone} />,
     name: SALES_CONTACT.name,
-    note: SALES_CONTACT.role,
     href: "/contact?highlight=phone#contact-phone",
-    icon: <PhoneGlyph />,
-  },
-  {
-    label: <PhoneNumber phone={ORDERS_CONTACT.phone} />,
-    name: ORDERS_CONTACT.name,
-    note: ORDERS_CONTACT.role,
-    href: "/contact?highlight=orders#contact-orders",
     icon: <PhoneGlyph />,
   },
 ];
@@ -208,15 +200,8 @@ function ContactMethodLinks({
                   {name}
                 </span>
               )}
-              {note && name && (
-                <span
-                  className={`block font-normal ${layout === "card" ? "text-xs" : "text-sm"}`}
-                >
-                  {note}
-                </span>
-              )}
               <span className="block">{label}</span>
-              {note && !name && (
+              {note && (
                 <span className={`block font-normal text-[var(--color-text-muted)] ${layout === "card" ? "text-xs" : "text-sm"}`}>
                   {note}
                 </span>

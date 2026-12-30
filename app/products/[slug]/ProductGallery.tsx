@@ -5,8 +5,8 @@ import { useRef, useState, ViewTransition } from "react";
 
 type ProductPhoto = { src: string; display: string; alt: string; label: string };
 
-// Up to three verified photos. With more than one: thumbnails, arrow keys,
-// previous/next buttons and horizontal swipe. Selecting the stage zooms.
+// Up to three verified photos. With more than one: thumbnails, arrow keys
+// and horizontal swipe. Selecting the stage zooms.
 export default function ProductGallery({
   slug,
   name,
@@ -72,7 +72,7 @@ export default function ProductGallery({
                 selectPhoto(selected + (dx < 0 ? 1 : -1));
             }}
             aria-pressed={zoomed}
-            aria-label={`${zoomed ? "Zoom out of" : "Zoom in on"} ${name}, ${photos[selected].label}`}
+            aria-label={`${zoomed ? "Zoom out" : "Zoom image"}: ${name}, ${photos[selected].label}`}
             aria-describedby="gallery-status"
             className={`product-stage relative block aspect-square w-full touch-pan-y overflow-hidden rounded-2xl ${zoomed ? "cursor-zoom-out" : "cursor-zoom-in"}`}
           >
@@ -103,21 +103,6 @@ export default function ProductGallery({
             </span>
           </button>
         </ViewTransition>
-        {multiple &&
-          [
-            ["Previous photo", -1, "left-3", "←"],
-            ["Next photo", 1, "right-3", "→"],
-          ].map(([label, step, side, arrow]) => (
-            <button
-              key={label as string}
-              type="button"
-              aria-label={label as string}
-              onClick={() => selectPhoto(selected + (step as number))}
-              className={`absolute top-1/2 ${side} grid h-11 w-11 -translate-y-1/2 place-items-center rounded-lg border border-[var(--color-border)] bg-white/95 text-lg text-[var(--color-brand)] shadow-sm hover:border-[var(--color-brand)]`}
-            >
-              <span aria-hidden="true">{arrow}</span>
-            </button>
-          ))}
       </div>
 
       {multiple && (
