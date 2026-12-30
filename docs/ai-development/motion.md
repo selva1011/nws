@@ -134,13 +134,13 @@ A 4px blue-to-yellow bar fixed to the top of the viewport that fills as the page
 | Part | What happens on a choice | Timing |
 |---|---|---|
 | Selection pill (`.chip-glider`) | Glides from the old chip to the new one, across rows if the chips wrap | spring 380 / 28 |
-| Outgoing chair | Rolls off the stage past the edge opposite the direction of travel, leaning 9° back as it speeds up; **no fade**, the arch clips it | 0.42s, accelerating |
-| Incoming chair | Rolls in from beyond the other edge, runs 14px past its mark, tips forward as it brakes, rocks back and settles upright; no fade | 1s after 180ms (keyframes) |
+| Outgoing chair | Drifts 14% of the stage width towards the edge opposite the direction of travel, leaning 3°, and **fades out as soon as it moves** | 0.32s; hidden after 0.2s |
+| Incoming chair | Drifts in the same short distance from the other side, fading in, and glides to rest upright | 0.75s after 120ms; solid after 0.32s |
 | Floor disc | Shrinks as the old chair leaves, springs back as the new one lands | 0.8s |
 | Title, paragraph | Rise their own height inside a clipping mask, staggered 80ms, **never faded** | 0.6s, emphasised ease |
 | Links | Rise 24px, not clipped so focus rings stay whole | 0.6s, emphasised ease |
 
-- **The chairs must not fade.** The earlier swivel cross-faded in about 0.3s and the client read it as one image hiding and another showing.
+- **A moving chair must never be cut by the arch edge.** The earlier version rolled solid chairs the full width of the stage, so each was sliced where the white arch meets the blue band; the client found that awkward and asked for a chair to be hidden once it starts moving (2026-12-30). This replaces the previous "no fade" rule. Keep the travel short and the photo transparent at its far end.
 - **Nothing below moves.** Each text slot (title, paragraph, links) also lays out all four options invisibly in the same grid cell, so it is always as tall as the longest at that width. The hidden options are drawn from `data-text` by CSS, so they are not in the page text.
 - **Phones:** choices (two by two), then the stage (250px), then the text, so a tap and the chair it changes are on screen together. From 1024px the stage is the right-hand column.
 - All four photos are rendered stacked in the stage; only the selected one is visible and exposed (the others are `invisible`, `aria-hidden`, empty alt). This is what lets two chairs be on screen during a switch without extra React state or `AnimatePresence`.
@@ -194,7 +194,7 @@ A 4px blue-to-yellow bar fixed to the top of the viewport that fills as the page
 | Home "Worth a closer look" | — | Heading rises; the row of four tiles fades in as one | Photos tilt (via `ProductCard`) | — |
 | Home "Big plans" card | — | Card scales in | Button | — |
 | Home FAQ | — | Heading and rows rise | Rows open smoothly | — |
-| Seat finder | — | Eyebrow, heading and photo stage rise | Chips press; product photo tilts | See [Seat finder switch](#seat-finder-switch): the selection pill glides, the old chair rolls off and the new one rolls in and rocks to rest, the floor disc pulses, the text rises behind a mask |
+| Seat finder | — | Eyebrow, heading and photo stage rise | Chips press; product photo tilts | See [Seat finder switch](#seat-finder-switch): the selection pill glides, the old chair drifts and fades out, the new one drifts and fades in, the floor disc pulses, the text rises behind a mask |
 | Catalogue hero | Heading block rises; banner settles | — | — | — |
 | Catalogue grid | — | Group headings rise; tiles fade in, staggered | Photo tilts; existing lift and detail line | Newly shown headings and tiles fade in after a filter change |
 | Product page | — (stays still for the photo's view transition) | Specifications and related products reveal; related tiles fade | Related photos tilt; buttons | Product photo view transition (existing) |

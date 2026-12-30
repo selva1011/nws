@@ -4,7 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import * as m from "motion/react-m";
+import { ORDERS_CONTACT, SALES_CONTACT, whatsappHref } from "./contact-details";
 import { SPRING_MENU } from "./motion-presets";
+import PhoneNumber, { PhoneGlyph } from "./PhoneNumber";
+import { WhatsAppGlyph } from "./WhatsAppButton";
 
 // Contents of the header's Seating and Contact menus, shared by the desktop
 // floating card and the full-screen mobile menu. Categories mirror CATEGORIES
@@ -32,8 +35,23 @@ const categories = [
   },
 ];
 
-// The contact page highlights the method named in ?highlight=.
-const methods: { label: string; href: string; icon: ReactNode }[] = [
+// The contact page highlights the method named in ?highlight=. WhatsApp opens
+// the chat directly.
+const methods: {
+  label: ReactNode;
+  name?: string;
+  note?: ReactNode;
+  href: string;
+  icon: ReactNode;
+  external?: boolean;
+}[] = [
+  {
+    label: "Chat on WhatsApp",
+    note: <PhoneNumber phone={SALES_CONTACT.phone} />,
+    href: whatsappHref(),
+    icon: <WhatsAppGlyph />,
+    external: true,
+  },
   {
     label: "sales@nwsworkspace.com",
     href: "/contact?highlight=email#contact-email",
@@ -45,11 +63,18 @@ const methods: { label: string; href: string; icon: ReactNode }[] = [
     ),
   },
   {
-    label: "+91 98765 43210",
+    label: <PhoneNumber phone={SALES_CONTACT.phone} />,
+    name: SALES_CONTACT.name,
+    note: SALES_CONTACT.role,
     href: "/contact?highlight=phone#contact-phone",
-    icon: (
-      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
-    ),
+    icon: <PhoneGlyph />,
+  },
+  {
+    label: <PhoneNumber phone={ORDERS_CONTACT.phone} />,
+    name: ORDERS_CONTACT.name,
+    note: ORDERS_CONTACT.role,
+    href: "/contact?highlight=orders#contact-orders",
+    icon: <PhoneGlyph />,
   },
 ];
 
@@ -147,19 +172,23 @@ function ContactMethodLinks({
 }) {
   return (
     <ul className="grid gap-1">
-      {methods.map(({ label, href, icon }, order) => (
+      {methods.map(({ label, name, note, href, icon, external }, order) => (
         <Arriving key={href} order={order}>
           <Link
             href={href}
+            {...(external && {
+              target: "_blank",
+              rel: "noopener noreferrer",
+            })}
             onClick={onNavigate}
             data-press
             className={`flex items-center gap-3 rounded-xl font-medium ${
               layout === "card"
-                ? "p-2 text-sm transition-colors hover:bg-[var(--color-surface)] hover:text-[var(--color-brand)]"
+                ? "p-2 text-[13px] leading-snug transition-colors hover:bg-[var(--color-surface)] hover:text-[var(--color-brand)]"
                 : "py-2 text-[17px]"
             }`}
           >
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-[var(--color-accent)] text-[var(--color-on-accent)]">
+            <span className={`grid shrink-0 place-items-center rounded-lg bg-[var(--color-accent)] text-[var(--color-on-accent)] ${layout === "card" ? "h-9 w-9" : "h-11 w-11"}`}>
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
@@ -173,7 +202,26 @@ function ContactMethodLinks({
                 {icon}
               </svg>
             </span>
-            {label}
+            <span>
+              {name && (
+                <span className={`block font-bold leading-tight text-[var(--color-brand)] ${layout === "card" ? "text-[15px]" : "text-lg"}`}>
+                  {name}
+                </span>
+              )}
+              {note && name && (
+                <span
+                  className={`block font-normal ${layout === "card" ? "text-xs" : "text-sm"}`}
+                >
+                  {note}
+                </span>
+              )}
+              <span className="block">{label}</span>
+              {note && !name && (
+                <span className={`block font-normal text-[var(--color-text-muted)] ${layout === "card" ? "text-xs" : "text-sm"}`}>
+                  {note}
+                </span>
+              )}
+            </span>
           </Link>
         </Arriving>
       ))}

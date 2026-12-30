@@ -17,7 +17,7 @@ Photos: originals stay in `/products images/`; framed display copies with the sa
 
 ## Product details and finder
 
-[Detail routes](../../app/products/[slug]/page.tsx) statically generate all 32 slugs, await params and return 404 for unknown models. Product/BreadcrumbList metadata uses factual catalogue fields. Enquire links pass a single slug to `/quote?models=`; Call uses the existing repository phone number (`tel:+919876543210`).
+[Detail routes](../../app/products/[slug]/page.tsx) statically generate all 32 slugs, await params and return 404 for unknown models. Product/BreadcrumbList metadata uses factual catalogue fields. Enquire links pass a single slug to `/quote?models=`; WhatsApp opens the sales chat with the model named in the message; Call uses the sales number.
 
 [BackToCatalogue](../../app/products/[slug]/BackToCatalogue.tsx) reads the stored catalogue href. When that filter contains the product (All or the same category), it links there with `#p-<slug>`; otherwise, or with no stored value (direct/shared visits, unavailable storage), it links to `/products?type=<category>#p-<slug>`. The specification table lists Model, Category and Catalogue style plus any present `specs` fields, and names the missing fields with an enquiry link instead of placeholder rows.
 
@@ -25,21 +25,22 @@ Photos: originals stay in `/products images/`; framed display copies with the sa
 
 [SeatFinder](../../components/SeatFinder.tsx) locally selects one of four work settings and renders category links with explanatory copy. It is a category guide, not an ergonomic assessment or specification recommendation. Changing the setting updates the text/image and polite live region.
 
-## Enquiries: review → email app or copy
+## Enquiries: WhatsApp, or review → WhatsApp, email app or copy
 
 Both [contact](../../app/contact/page.tsx) and [quote](../../app/quote/page.tsx) mount [ContactForm](../../components/ContactForm.tsx). Props: `mode?: 'contact' | 'quote'`, `models?: string[]`. Quote is request-rendered because it reads awaited searchParams. It accepts the first three comma-separated slugs from a string `models` parameter, resolves against PRODUCTS and ignores unknown IDs; user-provided raw model labels are never trusted.
 
 Fields: required name/email/message, optional phone/company; quote adds optional seating quantity and timeframe. Inputs have IDs, associated labels and native constraints. Text input limits are 120 characters; message is limited to 1,500. No budget field is required.
 
-Submit prevents navigation, reads FormData and prepares a local plain-text draft. The review region receives focus and shows:
+The form has two submit buttons. Both prevent navigation, read FormData and prepare the same local plain-text draft. **Send on WhatsApp** also opens `wa.me` for the sales number with the draft typed in; **Review your enquiry** only prepares it. In both cases the review region receives focus (a blocked or missing WhatsApp cannot be detected) and shows:
 
+- Open in WhatsApp, with the same text.
 - An encoded `mailto:sales@nwsworkspace.com` link. The visitor opens their email app and sends the message themselves.
 - Copy enquiry, with pending/disabled state, success feedback and a failure fallback directing the visitor to selectable text.
 - A read-only textarea containing the complete draft.
 
-Changing a form field invalidates the draft and copy status. Input is preserved. Refresh/navigation loses local form state. There is no fetch, automatic transmission, durable draft, inbox receipt or delivery callback. Browser/mail-client URI length and clipboard support vary; the copy/select fallback is deliberate. Never display “request received” for draft preparation.
+Changing a form field invalidates the draft and copy status. Input is preserved. Refresh/navigation loses local form state. The visitor always presses send in WhatsApp or the email app. There is no fetch, automatic transmission, durable draft, inbox receipt or delivery callback. Browser/mail-client URI length and clipboard support vary; the copy/select fallback is deliberate. Never display “request received” for draft preparation.
 
-The phone `+91 98765 43210` and email are retained from the repository and still require owner verification before launch.
+Phone numbers and WhatsApp links have one source, [contact-details.ts](../../components/contact-details.ts): sales (Lokesh, `+91 95660 85040`, also the WhatsApp number) and orders (Suresh Kumar, `+91 99620 63111`), supplied by the owner on 2026-12-30. `whatsappHref(message?)` builds every WhatsApp link; the default text is a general greeting and product pages name the model. The email address is retained from the repository and still requires owner verification before launch.
 
 ## Legacy POST endpoint
 

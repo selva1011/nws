@@ -7,7 +7,7 @@ All routes are public and use the root Header/Footer. Source and default build v
 | `/` | [Home](../../app/page.tsx) | Static server shell; full-screen client-supplied showroom reference image with a visually hidden `h1` (no visible intro headline or buttons), five categories, interactive seating finder, featured models, FAQs |
 | `/products` | [Products](../../app/products/page.tsx) | Static metadata, shallow hero, grouped showroom grid (static "All" fallback) plus URL category filter (`?type=`, legacy `?category=`) |
 | `/products/[slug]` | [Detail](../../app/products/[slug]/page.tsx) | 32 generated pages; back-to-catalogue link, gallery with zoom, verified catalogue fields/spec table, enquiry/call and related models; unknown slugs 404 |
-| `/services` | [Services](../../app/services/page.tsx) | Static server page; hero on the showroom backdrop and six native service disclosures |
+| `/services` | [Services](../../app/services/page.tsx) | Static server page; hero on the showroom backdrop and four native service disclosures (supply, repair, spare parts, bulk orders) |
 | `/quote` | [Quote](../../app/quote/page.tsx) | Dynamic server shell resolves `models` query slugs; client email-draft form |
 | `/contact` | [Contact](../../app/contact/page.tsx) | Static server shell; email/phone and client email-draft form |
 | `/about` | [About](../../app/about/page.tsx) | Static brand introduction linking to the collection; existing route retained |

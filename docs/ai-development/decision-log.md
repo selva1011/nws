@@ -6,6 +6,20 @@ Records intentional documentation/architecture decisions. Older entries below ar
 
 ---
 
+## 2026-12-30 — Real contact numbers and WhatsApp enquiries
+
+| Field | Value |
+|---|---|
+| **Status** | Implemented; verification pending (no lint, type-check, build, tests or browser check run) |
+| **Problem** | The site showed a placeholder phone number, and enquiries could only be emailed or copied by the visitor. |
+| **Decision** | Sales (Lokesh) and orders (Suresh Kumar) numbers come from one module, `components/contact-details.ts`. A floating WhatsApp link on every page, a WhatsApp button on product pages and "Send on WhatsApp" in the enquiry form all open the sales chat with the message typed in. |
+| **Alternatives considered** | Sending from the server (email or the WhatsApp Business API): not built, it needs a provider account and a choice of channel from the owner. |
+| **Consequences** | The visitor presses send; the site stores nothing and cannot confirm receipt. An automatic reply is set in the WhatsApp Business app, not in this code. |
+| **Affected areas** | `components/contact-details.ts`, `WhatsAppButton.tsx`, `ContactForm.tsx`, `Footer.tsx`, `NavPanels.tsx`, root layout, contact, quote, home and product pages |
+| **Approver** | User request on 2026-12-30 |
+
+---
+
 ## 2026-12-30 — Header navigation without a box; an office chair marks the item in use
 
 | Field | Value |

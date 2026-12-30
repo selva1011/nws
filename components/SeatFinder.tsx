@@ -45,15 +45,15 @@ const spaces = [
 ];
 
 // ---- The switch -----------------------------------------------------------
-// Choosing a space rolls one chair off the stage and the next one on, the way
-// they move on their castors: the selection pill glides to the chip, the old
-// chair leaves past one edge of the arch leaning back as it speeds up, and the
-// new one rolls in from the other edge, runs slightly past its mark, tips
-// forward as it brakes and settles upright. The floor disc under it dips and
-// springs back, and the new text rises into place behind a mask.
+// Choosing a space swaps the chair on the stage: the selection pill glides to
+// the chip, the old chair drifts a short way and is gone almost as soon as it
+// moves, and the new one drifts in from the other side, appearing as it comes
+// to rest. The floor disc under them dips and springs back, and the new text
+// rises into place behind a mask.
 //
-// The chairs never fade: a cross-fade between two still photos reads as one
-// image being hidden and another shown. The arch clips them instead.
+// A moving chair must never reach the edge of the white arch: a solid chair
+// cut off where the white meets the blue band looks broken. So the travel is
+// short and each photo is transparent at the far end of it.
 //
 // React only renders the end state (pressed chip, visible photo, new text).
 // The movement is added before paint with Motion's `animate` and sits behind
@@ -63,22 +63,24 @@ const spaces = [
 type Controls = ReturnType<typeof animate>;
 
 const GLIDE = { type: spring, stiffness: 380, damping: 28 };
-const ROLL_OUT = {
-  duration: 0.42,
-  ease: [0.5, 0, 0.75, 0.5] as [number, number, number, number],
-};
-/** The new chair waits this long, so the two never meet mid-stage. */
-const ROLL_IN_DELAY = 0.18;
-const ROLL_IN_DURATION = 1;
-/** Arrive, overshoot, rock back, settle. */
-const ROLL_IN_TIMES = [0, 0.56, 0.8, 1];
+/** Share of the stage width a chair drifts; keeps it clear of the arch edge. */
+const DRIFT = 0.14;
+/** Degrees a chair leans about its feet at the far end of the drift. */
+const LEAN = 3;
+/** The old chair is hidden before its movement ends. */
+const LEAVE = { duration: 0.32, ease: EASE_STANDARD };
+const LEAVE_FADE = { duration: 0.2, ease: "easeOut" as const };
+/** The new chair starts while the last of the old one fades, so the stage is
+    never left empty and the two only overlap when both are faint. */
+const ENTER_DELAY = 0.12;
+const ENTER = { duration: 0.75, ease: EASE_EMPHASIZED };
+const ENTER_FADE = { duration: 0.32, ease: "easeOut" as const };
 const TEXT_IN = { duration: 0.6, ease: EASE_EMPHASIZED };
 const TEXT_STAGGER = 0.08;
 /** Ends a little past its target and settles back. */
 const EASE_BACK_OUT: [number, number, number, number] = [0.34, 1.56, 0.64, 1];
-const EASE_ROCK: [number, number, number, number] = [0.45, 0, 0.55, 1];
 
-/** A photo `x` px from its mark, leaning `lean` degrees about its castors. */
+/** A photo `x` px from its mark, leaning `lean` degrees about its feet. */
 const pose = (x: number, lean: number) =>
   `translateX(${x}px) rotate(${lean}deg)`;
 
@@ -94,6 +96,7 @@ function halt(element: HTMLElement) {
 /** Removes what an animation left inline, so the stylesheet applies again. */
 function tidy(element: HTMLElement) {
   element.style.transform = "";
+  element.style.opacity = "";
   element.style.visibility = "";
 }
 
@@ -145,43 +148,46 @@ function seatGlider(group: HTMLElement, pill: HTMLElement, animated: boolean) {
 // left. A photo still moving from the last switch (a quick second click)
 // starts from `null`, where it is now, instead of jumping.
 
-function rollIn(photo: HTMLElement, side: number, travel: number) {
+function driftIn(photo: HTMLElement, side: number, travel: number) {
   const moving = running.has(photo);
+  const delay = moving ? 0 : ENTER_DELAY;
   photo.style.visibility = "";
   track(photo, [
     animate(
       photo,
       {
         transform: [
-          moving ? null : pose(side * travel, side * 9),
-          pose(side * -14, side * -5),
-          pose(side * 5, side * 1.5),
+          moving ? null : pose(side * travel, side * LEAN),
           pose(0, 0),
         ],
       },
-      {
-        duration: ROLL_IN_DURATION,
-        delay: moving ? 0 : ROLL_IN_DELAY,
-        times: ROLL_IN_TIMES,
-        ease: [EASE_STANDARD, EASE_ROCK, EASE_ROCK],
-      },
+      { ...ENTER, delay },
+    ),
+    animate(
+      photo,
+      { opacity: [moving ? null : 0, 1] },
+      { ...ENTER_FADE, delay },
     ),
   ]);
 }
 
-function rollOut(photo: HTMLElement, side: number, travel: number) {
+function driftOut(photo: HTMLElement, side: number, travel: number) {
   const moving = running.has(photo);
-  // React has just hidden it; keep it on the stage until it has left. `tidy`
+  // React has just hidden it; keep it on the stage until it has faded. `tidy`
   // removes this when the exit ends, and the photo is hidden again.
   photo.style.visibility = "visible";
   track(photo, [
     animate(
       photo,
       {
-        transform: [moving ? null : pose(0, 0), pose(side * travel, side * -9)],
+        transform: [
+          moving ? null : pose(0, 0),
+          pose(side * travel, side * LEAN),
+        ],
       },
-      ROLL_OUT,
+      LEAVE,
     ),
+    animate(photo, { opacity: [moving ? null : 1, 0] }, LEAVE_FADE),
   ]);
 }
 
@@ -260,14 +266,10 @@ export default function SeatFinder() {
     const side = selected > from ? 1 : -1;
     const arch = stage.current;
     if (arch) {
-      // Half the arch plus half a chair (sized by the arch height), so a chair
-      // starts and ends fully outside the clipped edge.
-      const travel = Math.round(
-        arch.offsetWidth * 0.5 + arch.offsetHeight * 0.4,
-      );
+      const travel = Math.round(arch.offsetWidth * DRIFT);
       arch.querySelectorAll<HTMLImageElement>("img").forEach((photo, index) => {
-        if (index === selected) rollIn(photo, side, travel);
-        else if (index === from) rollOut(photo, -side, travel);
+        if (index === selected) driftIn(photo, side, travel);
+        else if (index === from) driftOut(photo, -side, travel);
         else if (running.has(photo)) {
           // Still leaving from a switch before the last one: off at once.
           halt(photo);
@@ -358,7 +360,7 @@ export default function SeatFinder() {
             />
             {/* All four photos stay stacked on the stage so the old and new
                 chair can be on it together; only the chosen one is shown and
-                named. The others load lazily with it, ready to roll in. They
+                named. The others load lazily with it, ready to come in. They
                 lean about their feet, hence the bottom origin. */}
             {spaces.map((item, index) => (
               <Image

@@ -401,7 +401,7 @@ export default function Header() {
                             bar and the card; it keeps the hover alive. */}
                         <div
                           id={`${key}-panel`}
-                          className={`absolute left-1/2 top-full -translate-x-1/2 pt-3 ${key === "seating" ? "w-[440px]" : "w-[300px]"} ${panel === key ? "" : "pointer-events-none"}`}
+                          className={`absolute left-1/2 top-full -translate-x-1/2 pt-3 ${key === "seating" ? "w-[440px]" : "w-[256px]"} ${panel === key ? "" : "pointer-events-none"}`}
                         >
                           <AnimatePresence>
                             {panel === key && (
@@ -415,7 +415,7 @@ export default function Header() {
                                   transition: { duration: 0.14 },
                                 }}
                                 transition={SPRING_MENU}
-                                className={`origin-top rounded-2xl border border-[var(--color-border)] bg-[var(--color-page)] shadow-[0_24px_48px_-20px_var(--color-text-muted)] ${key === "seating" ? "p-5" : "p-3"}`}
+                                className={`origin-top rounded-2xl border border-[var(--color-border)] bg-[var(--color-page)] shadow-[0_24px_48px_-20px_var(--color-text-muted)] ${key === "seating" ? "p-5" : "p-2"}`}
                               >
                                 <NavPanel
                                   panel={key}

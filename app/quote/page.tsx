@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
+import PhoneNumber from "@/components/PhoneNumber";
+import { SALES_CONTACT, whatsappHref } from "@/components/contact-details";
 import ShowroomSection, {
   ShowroomPanel,
 } from "@/components/ShowroomSection";
@@ -51,7 +53,7 @@ export default async function Quote({
               ],
               [
                 "Send your enquiry",
-                "Review your email draft and send it from your email app.",
+                "Send it on WhatsApp, or review it first and send it by email.",
               ],
             ].map(([title, copy], i) => (
               <li key={title} className="flex gap-4">
@@ -69,8 +71,17 @@ export default async function Quote({
           </ol>
           <div className="mt-10 border-t border-[var(--color-border)] pt-6">
             <p className="text-sm">Prefer a conversation?</p>
-            <a className="text-link mt-2" href="tel:+919876543210">
-              Call +91 98765 43210
+            <a
+              className="text-link mt-2"
+              href={whatsappHref()}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Chat on WhatsApp
+            </a>
+            <br />
+            <a className="text-link !gap-2" href={SALES_CONTACT.tel}>
+              Call <PhoneNumber phone={SALES_CONTACT.phone} />
             </a>
             <br />
             <Link href="/products" className="text-link mt-3">
