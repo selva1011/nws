@@ -46,7 +46,7 @@ export default function BackToCatalogue({
   }
   return (
     <Link href={href} className="text-link !py-1 text-[13px]">
-      <span aria-hidden="true">←</span> Back to {label.toLowerCase()}
+      Back to {label.toLowerCase()}
     </Link>
   );
 }

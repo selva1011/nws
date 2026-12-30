@@ -1,29 +1,16 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import {
-  ORDERS_CONTACT,
-  SALES_CONTACT,
-  whatsappHref,
-} from "@/components/contact-details";
+import { SALES_CONTACT, whatsappHref } from "@/components/contact-details";
 import PhoneNumber, { PhoneGlyph } from "@/components/PhoneNumber";
 import { WhatsAppIcon } from "@/components/WhatsAppButton";
 
 const methods = [
   {
     key: "phone",
-    role: SALES_CONTACT.role,
     name: SALES_CONTACT.name,
     label: <PhoneNumber phone={SALES_CONTACT.phone} />,
     href: SALES_CONTACT.tel,
-    whatsapp: true,
-  },
-  {
-    key: "orders",
-    role: ORDERS_CONTACT.role,
-    name: ORDERS_CONTACT.name,
-    label: <PhoneNumber phone={ORDERS_CONTACT.phone} />,
-    href: ORDERS_CONTACT.tel,
   },
   {
     key: "email",
@@ -45,7 +32,7 @@ export function ContactMethodsView({
 }) {
   return (
     <div className="tone-light divide-y divide-[var(--color-border)] overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-page)] text-[var(--color-text)]">
-      {methods.map(({ key, role, name, label, href, whatsapp }) => {
+      {methods.map(({ key, role, name, label, href }) => {
         const active = highlight === key;
         return (
           <div
@@ -65,9 +52,11 @@ export function ContactMethodsView({
                     {name}
                   </span>
                 )}
-                <span className="mt-0.5 block text-sm text-[var(--color-text-muted)]">
-                  {role}
-                </span>
+                {role && (
+                  <span className="mt-0.5 block text-sm text-[var(--color-text-muted)]">
+                    {role}
+                  </span>
+                )}
               </h2>
               <a
                 className={`text-link !py-1 !text-base !text-[var(--color-text)] hover:!text-[var(--color-brand)] ${name ? "" : "break-all"}`}
@@ -77,21 +66,18 @@ export function ContactMethodsView({
                 {label}
               </a>
             </div>
-            {/* Call is last, so it lines up between the two people. */}
             {name && (
               <div className="flex shrink-0 gap-2">
-                {whatsapp && (
-                  <a
-                    className={`button-primary ${action} sm:w-[120px]`}
-                    href={whatsappHref()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`WhatsApp ${name}`}
-                  >
-                    <WhatsAppIcon />
-                    <span className={actionLabel}>WhatsApp</span>
-                  </a>
-                )}
+                <a
+                  className={`button-primary ${action} sm:w-[120px]`}
+                  href={whatsappHref()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`WhatsApp ${name}`}
+                >
+                  <WhatsAppIcon />
+                  <span className={actionLabel}>WhatsApp</span>
+                </a>
                 <a
                   className={`button-primary ${action} sm:w-[88px]`}
                   href={href}
@@ -120,8 +106,8 @@ export function ContactMethodsView({
   );
 }
 
-// The header's Contact menu links here with ?highlight=email,
-// ?highlight=phone or ?highlight=orders. The query is used because :target does not update on
+// The header's Contact menu links here with ?highlight=email or
+// ?highlight=phone. The query is used because :target does not update on
 // client-side navigation.
 export default function ContactMethods() {
   return <ContactMethodsView highlight={useSearchParams().get("highlight")} />;

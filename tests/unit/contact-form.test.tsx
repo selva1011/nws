@@ -64,9 +64,7 @@ describe("ContactForm", () => {
     expect(draft()).toContain("Name: Test Visitor");
   });
 
-  // Known issue K27: required fields accept whitespace, and optional fields
-  // containing only spaces still add an empty line to the email.
-  it.fails("rejects a name made only of spaces", async () => {
+  it("rejects a name made only of spaces", async () => {
     const user = userEvent.setup();
     render(<ContactForm />);
     await fillRequired(user, { name: "   " });
@@ -74,7 +72,7 @@ describe("ContactForm", () => {
     expect(screen.queryByText("Your enquiry is ready to send.")).not.toBeInTheDocument();
   });
 
-  it.fails("omits optional fields that contain only spaces", async () => {
+  it("omits optional fields that contain only spaces", async () => {
     const user = userEvent.setup();
     render(<ContactForm />);
     await fillRequired(user);

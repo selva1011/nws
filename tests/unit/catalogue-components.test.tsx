@@ -30,9 +30,9 @@ describe("ProductCard", () => {
     expect(screen.getByRole("link")).toHaveTextContent("View details");
   });
 
-  it("hides the decorative arrow from assistive technology", () => {
+  it("shows no arrow characters (phones draw them as emoji)", () => {
     render(<ProductCard product={product("805-mesh")} />);
-    expect(screen.getByText("→")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByRole("link").textContent).not.toMatch(/[\u2190-\u21ff]/);
   });
 });
 

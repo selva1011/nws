@@ -27,12 +27,12 @@ Versions agree between installed package metadata and `package-lock.json` on the
 | Package/tool | Declared in package.json | Installed / locked |
 |---|---|---|
 | Motion | `^14.14.0` | `14.14.0` (added 2026-11-30; imported by the motion provider, runtime and components since 2026-12-30, see [Motion](motion.md)) |
-| Next.js | `16.3.0` | `16.3.0` |
+| Next.js | `16.4.6` | `16.4.6` |
 | React / React DOM | `19.2.8` | `19.2.8` each |
 | TypeScript | `^5` | `5.9.3` |
 | Tailwind / PostCSS plugin | `^4` | `4.3.3` each |
 | ESLint | `^9` | `9.39.5` |
-| eslint-config-next | `16.3.0` | `16.3.0` |
+| eslint-config-next | `16.4.6` | `16.4.6` |
 | Node / `@types/node` | No engines field / `^24` | Observed `v24.18.1`, not locked / `24.19.2` (raised from 20 on 2026-11-19 to match the runtime and Vitest 5) |
 | Vitest / coverage-v8 | `^5.1.1` | `5.1.1` |
 | Testing Library: react / user-event / jest-dom | `^16.3.3` / `^14.6.13` / `^8.0.0` | same |

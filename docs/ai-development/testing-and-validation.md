@@ -2,7 +2,7 @@
 
 Validation for the **2026-11-19 white showroom session** (white/charcoal/yellow palette, rebuilt catalogue, framed display photos, detail-page changes; logo artwork stays removed). Results replace the earlier dark-theme snapshot. Source checks and HTTP responses do not prove email delivery, assistive-technology compatibility or cross-browser rendering.
 
-**2026-12-30 motion work: not validated.** No lint, type-check, build, unit, e2e or browser check has been run since the motion system was added, so every result below predates it (U06). The constraints that motion must respect to keep these suites valid are listed in [Motion](motion.md#rules-that-keep-the-tests-valid).
+**2026-12-30:** the motion system, WhatsApp enquiries, services content and Next.js 16.4.6 upgrade passed the suites below. The manual browser checks further down still date from 2026-11-19. The constraints that motion must respect are listed in [Motion](motion.md#rules-that-keep-the-tests-valid).
 
 ## Automated test suites (added 2026-11-19)
 
@@ -12,18 +12,18 @@ Validation for the **2026-11-19 white showroom session** (white/charcoal/yellow 
 | `npm run test:coverage` | Same, with v8 coverage (`coverage/`) |
 | `npm run test:e2e` | Playwright: builds, serves on :3100 and runs `tests/e2e/**` in Chromium, Firefox and WebKit (1440×900), Pixel 7 and iPhone 15. Smoke (every route and all 32 products, console errors, broken images, overflow, 404), catalogue (column matrix 390–1440, shared tracks, short groups, URL filter, Back/Forward scroll, hover without layout shift, keyboard focus, reduced motion, back link, one-tap touch, phone hero), product/enquiry (layout order, specs, zoom, call, quote handoff, validation, draft), axe WCAG 2.2 AA on 9 views (desktop and mobile, plus the open draft and the open menu) |
 
-Known product issues are encoded as expected failures (`it.fails`, `test.fail`) that name their [known issue](known-issues.md) ID; an expected failure that starts passing fails the run, prompting removal of the marker. K29 is intermittent and marked `test.fixme`.
+Known product issues are encoded as expected failures (`it.fails`, `test.fail`) that name their [known issue](known-issues.md) ID; an expected failure that starts passing fails the run, prompting removal of the marker.
 
-Results on 2026-11-19 (Node 24.18.1, macOS arm64):
+Results on 2026-12-30 (Node 24.18.1, macOS arm64):
 
 | Suite | Result |
 |---|---|
-| Unit | 6 files, 55 tests: 46 passed, 9 expected failures (K22 ×5, K26, K27 ×2, K28). Coverage: 56.8% statements, 73.2% branches, 54.2% functions, 60.2% lines (Server Component pages are exercised by E2E instead) |
-| E2E | 190 tests: 124 passed (including 9 expected failures: K21, K23 ×2, K24, K25 ×5), 66 skipped (project-scoped tests and K29). Stable on a full repeat run |
-| Axe | Only violation: K23 (label-in-name on the gallery zoom button). No other WCAG 2.2 AA rule failed on home, catalogue (All and Sofa), company, services, contact, about, quote (empty and with draft) or the mobile menu |
-| `npm audit` | 1 critical (Next.js), high (sharp, brace-expansion, js-yaml), moderate (minimatch): K20 |
+| Unit | 8 files, 64 tests: 63 passed, 1 expected failure (K28). Coverage not re-measured |
+| E2E | 190 tests: 131 passed, 58 skipped (project-scoped tests), 1 failed because the test measured before hydration; fixed and then passed 5 repeats in each desktop browser. No expected failures remain |
+| Axe | No WCAG 2.2 AA violations on the scanned views, desktop and mobile |
+| `npm audit` | 0 vulnerabilities |
 
-Triage notes: failures caused by the tests themselves were fixed rather than reported. These were Playwright auto-scrolling before clicks, clicks before hydration, WebKit's Option+Tab link navigation, a 0.016px sub-pixel track difference, and an immediate Back racing the animated scroll. Scroll restoration on Back was measured separately at a realistic pace: 40 of 40 runs restored the exact position in Chromium, mobile Chrome, Firefox and WebKit. Fast repeated Back presses are affected by K21.
+Triage notes: failures caused by the tests themselves were fixed rather than reported. These were Playwright auto-scrolling before clicks, clicks before hydration, WebKit's Option+Tab link navigation, a 0.016px sub-pixel track difference, and an immediate Back racing the animated scroll. Scroll restoration on Back was measured separately at a realistic pace: 40 of 40 runs restored the exact position in Chromium, mobile Chrome, Firefox and WebKit. Run one suite at a time with at least a few GB of free disk: on 2026-12-30 parallel suites and a full disk caused 30-second timeouts in Firefox.
 
 ## Required checks
 
@@ -31,9 +31,9 @@ Executed in order on the final code:
 
 | Command | Result |
 |---|---|
-| `npm run lint` | Exit 0; 0 errors, 1 existing `@next/next/no-img-element` warning in unmounted `components/ImageCarousel.tsx:31` |
+| `npm run lint` | Exit 0; 0 errors, 1 existing `@next/next/no-img-element` warning in unmounted `components/ImageCarousel.tsx:19` |
 | `npx tsc --noEmit` | Exit 0; no diagnostics |
-| `npm run build` | Next.js 16.3 Turbopack; compiled, typechecked, 45 pages generated |
+| `npm run build` | Exit 0 on Next.js 16.4.6 |
 | `git diff --check` | No whitespace errors |
 
 No packages, package scripts, lockfiles or config were changed. `scripts/frame-product-photos.swift` is a standalone macOS utility, not wired into any script or build. Editor Tailwind "canonical class" hints were left to match the existing `[var(--x)]` convention; they are not lint errors.
@@ -78,7 +78,7 @@ Calculated from sRGB token values; full table in [Design system](design-system.m
 |---|---|
 | Touch | Real-device one-tap navigation and finger swipe (one-tap is now covered by Playwright touch emulation on Pixel 7 and iPhone 15; swipe by unit tests only) |
 | Browsers/devices | Branded Safari/Chrome on real iOS/Android devices (engines are covered by Playwright WebKit/Firefox/Chromium), 200% zoom, forced colours |
-| Motion | Reduced motion is covered by Playwright media emulation for the tile hover only, not by toggling the OS setting. The 2026-12-30 motion system has no test or browser coverage yet (U06) |
+| Motion | Reduced motion is covered by Playwright media emulation for the tile hover only, not by toggling the OS setting. The 2026-12-30 motion system has no dedicated tests |
 | Accessibility | Screen-reader pass, full WCAG audit |
 | Production | Owner verifies the WhatsApp number and email, hosted image availability and actual sending |
 

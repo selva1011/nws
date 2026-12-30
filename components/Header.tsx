@@ -438,7 +438,7 @@ export default function Header() {
             onClick={() => setMenuPath(null)}
             className="button-primary hidden sm:ml-auto sm:inline-flex lg:ml-0 lg:justify-self-end"
           >
-            Plan your seating <span aria-hidden="true">↗</span>
+            Plan your seating
           </Link>
           <button
             ref={trigger}

@@ -56,7 +56,7 @@ Add these to any element, including in Server Components. They are inert without
 | `data-lift` or `data-lift="6"` | Spring lift on hover (default 10px, growing 2%) and a soft press. For whole-card links |
 | `data-press` | Press spring only |
 
-Automatic, no attribute needed: `.button-primary` and `.button-secondary` lift 4px and grow 4% on hover and compress to 93% on press, with a visible bounce; `.filter-chip` compresses on press; arrows inside buttons and text links step 6px forward on hover (CSS). Enter (and Space on buttons) gives the same press pulse.
+Automatic, no attribute needed: `.button-primary` and `.button-secondary` lift 4px and grow 4% on hover and compress to 93% on press, with a visible bounce; `.filter-chip` compresses on press. Enter (and Space on buttons) gives the same press pulse.
 
 How a reveal decides what to do:
 
@@ -119,7 +119,6 @@ A 4px blue-to-yellow bar fixed to the top of the viewport that fills as the page
 |---|---|
 | `.intro-rise` | Rises 56px over 0.9s. Delay with `style={{ "--intro-delay": "120ms" }}`. Transform only. Waits for the launch loader when it is showing (`--intro-start`) |
 | `.intro-settle` | Photo eases from 116% to 100% over 1.8s. The parent must clip. Waits for the loader in the same way |
-| Arrows | `<span aria-hidden="true">` directly inside `.text-link`, `.button-primary` or `.button-secondary` steps 6px forward on hover |
 | `.chip-glider`, `[data-glide]` | Gliding selection pill for a chip group (seat finder). `data-glide` is set by script only after the pill is positioned; until then the chip's own selected style shows |
 | `.site-header` | Header gains a soft shadow over the first 160px of scroll (scroll-driven animation, where supported) |
 | `.faq-row` | `<details>` rows open and close smoothly where `interpolate-size` is supported |
@@ -186,7 +185,7 @@ A 4px blue-to-yellow bar fixed to the top of the viewport that fills as the page
 
 | Area | First paint | On scroll | On hover / press | On change |
 |---|---|---|---|---|
-| Every page | Launch loader on the first load of a session; on-screen `data-reveal` blocks travel in as it lifts | Progress bar; header shadow | Buttons lift, grow and press; chips press; arrows step forward | Page entrance between top-level sections |
+| Every page | Launch loader on the first load of a session; on-screen `data-reveal` blocks travel in as it lifts | Progress bar; header shadow | Buttons lift, grow and press; chips press | Page entrance between top-level sections |
 | Header | — | Shadow | Buttons; an office chair rolls along the bottom line to the navigation item pointed at or focused, swivelling to face its direction of travel, and rolls back to the current page (`SPRING_MENU`, transform only); Seating and Contact cards spring in on hover (`AnimatePresence`), their tiles landing in turn | Mobile menu opens as a circle from its button; rows, tiles and the call to action spring up in turn (transform only, so text never fades); the button's word rolls from Menu to Close and its chair redraws itself as two inward corners (SVG path morph) |
 | Footer | — | Call to action and columns slide up (`slide`: no fade, because a scan or reader can reach the footer straight after a click) | Button (phones only) | — |
 | Home hero | Photo settles; card rises (250ms delay) | Photo parallax | — | — |

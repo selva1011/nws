@@ -6,13 +6,27 @@ Records intentional documentation/architecture decisions. Older entries below ar
 
 ---
 
+## 2026-12-30 — No arrow characters, one contact, no white past the end of the page
+
+| Field | Value |
+|---|---|
+| **Status** | Implemented |
+| **Problem** | `→`, `↗` and similar were typed characters, and phones drew them as emoji. Scrolling past the end of a page on a phone showed the white canvas under the navy footer. |
+| **Decision** | (1) Remove every arrow character, including the home card's yellow arrow tile and the gallery's previous/next buttons; thumbnails, swipe and keys still change photos. The drawn SVG chevron in the desktop navigation stays. (2) Lokesh is the only contact, without a role line. (3) `<html>` gets the footer navy and `overscroll-behavior-y: none`. |
+| **Alternatives considered** | Drawn SVG arrows: not used, the client asked for no arrows. |
+| **Consequences** | Pull-to-refresh is off in browsers that tie it to overscroll. The home card link is brand blue so it still reads as a link. |
+| **Affected areas** | `app/globals.css`, `components/contact-details.ts`, header, footer, contact, home, product pages, unmounted `ImageCarousel.tsx`, docs |
+| **Approver** | User request on 2026-12-30 |
+
+---
+
 ## 2026-12-30 — Real contact numbers and WhatsApp enquiries
 
 | Field | Value |
 |---|---|
 | **Status** | Implemented; verification pending (no lint, type-check, build, tests or browser check run) |
 | **Problem** | The site showed a placeholder phone number, and enquiries could only be emailed or copied by the visitor. |
-| **Decision** | Sales (Lokesh) and orders (Suresh Kumar) numbers come from one module, `components/contact-details.ts`. A floating WhatsApp link on every page, a WhatsApp button on product pages and "Send on WhatsApp" in the enquiry form all open the sales chat with the message typed in. |
+| **Decision** | Phone numbers come from one module, `components/contact-details.ts`. A floating WhatsApp link on every page, a WhatsApp button on product pages and "Send on WhatsApp" in the enquiry form all open the same chat with the message typed in. |
 | **Alternatives considered** | Sending from the server (email or the WhatsApp Business API): not built, it needs a provider account and a choice of channel from the owner. |
 | **Consequences** | The visitor presses send; the site stores nothing and cannot confirm receipt. An automatic reply is set in the WhatsApp Business app, not in this code. |
 | **Affected areas** | `components/contact-details.ts`, `WhatsAppButton.tsx`, `ContactForm.tsx`, `Footer.tsx`, `NavPanels.tsx`, root layout, contact, quote, home and product pages |

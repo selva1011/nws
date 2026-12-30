@@ -60,28 +60,20 @@ export default function Home() {
               className="intro-settle object-cover object-left md:object-[20%_50%] landscape:object-center"
             />
           </Parallax>
-          <div className="site-container lg:absolute lg:inset-x-0 lg:bottom-6 lg:flex lg:justify-end">
+          <div className="site-container lg:absolute lg:inset-x-0 lg:bottom-24 lg:flex lg:justify-end">
             <div
-              className="intro-rise mt-3 flex items-center justify-between gap-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-page)]/95 p-4 backdrop-blur-sm sm:max-w-sm lg:mt-0 lg:w-[320px]"
+              className="intro-rise mt-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-page)]/95 p-4 backdrop-blur-sm sm:max-w-sm lg:mt-0 lg:w-[320px]"
               style={{ "--intro-delay": "250ms" } as React.CSSProperties}
             >
-              <div>
-                <p className="text-xs text-[var(--color-text-muted)]">
-                  Supply, repair, spare parts and bulk orders
-                </p>
-                <Link
-                  href="/services"
-                  className="mt-1 block text-sm font-semibold hover:text-[var(--color-brand)]"
-                >
-                  See our services <span aria-hidden="true">↗</span>
-                </Link>
-              </div>
-              <span
-                aria-hidden="true"
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[var(--color-accent)] text-[var(--color-on-accent)]"
+              <p className="text-xs text-[var(--color-text-muted)]">
+                Supply, repair, spare parts and bulk orders
+              </p>
+              <Link
+                href="/services"
+                className="mt-1 block text-sm font-semibold text-[var(--color-brand)] hover:text-[var(--color-brand-hover)]"
               >
-                ↗
-              </span>
+                See our services
+              </Link>
             </div>
           </div>
         </div>
@@ -121,19 +113,14 @@ export default function Home() {
                   />
                 </Tilt>
               </div>
-              <div
+              <h3
                 data-reveal="up"
-                className="mt-4 flex items-center justify-between gap-2"
+                className="mt-4 text-base font-semibold group-hover:text-[var(--color-brand)]"
               >
-                <h3 className="text-base font-semibold group-hover:text-[var(--color-brand)]">
-                  {category.name === "Sofa"
-                    ? "Lounge & sofas"
-                    : `${category.name} chairs`}
-                </h3>
-                <span aria-hidden="true" className="text-[var(--color-brand)]">
-                  ↗
-                </span>
-              </div>
+                {category.name === "Sofa"
+                  ? "Lounge & sofas"
+                  : `${category.name} chairs`}
+              </h3>
               <p
                 data-reveal="up"
                 className="mt-1 text-xs text-[var(--color-text-muted)]"

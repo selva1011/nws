@@ -75,8 +75,7 @@ describe("sitemap and robots", () => {
     }
   });
 
-  // Known issue K26: /about is public and canonical but not in the sitemap.
-  it.fails("lists every public, indexable marketing page", () => {
+  it("lists every public, indexable marketing page", () => {
     const urls = sitemap().map((entry) => entry.url);
     for (const path of ["", "/products", "/services", "/contact", "/quote", "/about"]) {
       expect(urls).toContain(`https://nwsworkspace.com${path}`);

@@ -26,7 +26,7 @@ flowchart TD
 - `/quote` reads awaited searchParams and renders on demand to resolve selected catalogue slugs. Other fixed pages prerender; all 32 product routes use generateStaticParams with dynamicParams=false.
 - ProductCard and CatalogueView are hook-free and server-safe: the products page prerenders CatalogueView as the Suspense fallback, and CatalogueBrowser renders it client-side for the URL category. The detail page adds a small client BackToCatalogue link. The only provider is MotionProvider (animation configuration, no application state); no global stores, server actions, CMS or remote content fetches exist.
 - ImageCarousel and Experience remain unmounted. ScrollReveal and PageTransition were deleted on 2026-12-30; the motion runtime replaces them.
-- The legacy POST contact endpoint is independent of the current UI. It logs only; it is not a delivery service.
+- The legacy POST contact endpoint is independent of the current UI. It validates and answers 501; it is not a delivery service.
 
 ## Motion boundary
 

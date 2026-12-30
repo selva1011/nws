@@ -79,6 +79,10 @@ html {
   scroll-behavior: smooth;
   /* Hash and scrollIntoView targets clear the sticky header. */
   scroll-padding-top: calc(var(--header-height) + 16px);
+  /* Past the end of the page: no bounce, and browsers that still bounce show
+     the footer's navy instead of the body's white. */
+  overscroll-behavior-y: none;
+  background: var(--palette-navy);
 }
 body {
   margin: 0;
@@ -371,10 +375,6 @@ button:disabled {
     opacity: 0;
     transition: opacity var(--motion-content) var(--ease-standard);
   }
-  .product-tile .tile-arrow {
-    color: var(--color-brand);
-    font-weight: 600;
-  }
   .product-tile:focus-visible .tile-reveal {
     opacity: 1;
   }
@@ -573,16 +573,6 @@ button:disabled {
     from {
       transform: scale(1.16);
     }
-  }
-  /* Arrows in links and buttons step forward on hover. */
-  :is(.text-link, .button-primary, .button-secondary)
-    > span[aria-hidden="true"] {
-    display: inline-block;
-    transition: transform 320ms var(--ease-emphasized);
-  }
-  :is(.text-link, .button-primary, .button-secondary):hover
-    > span[aria-hidden="true"] {
-    transform: translateX(6px);
   }
   /* Chip group with a gliding selection pill (SeatFinder). The pill paints
      the selected colour, so the selected chip itself goes transparent.

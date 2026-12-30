@@ -41,9 +41,6 @@ export default function ProductCard({
       <span className="tile-name">{product.title}</span>
       <span className="tile-reveal">
         <span>{product.highlight ?? "View details"}</span>
-        <span aria-hidden="true" className="tile-arrow">
-          →
-        </span>
       </span>
     </Link>
   );

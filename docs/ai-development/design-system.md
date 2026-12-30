@@ -4,11 +4,11 @@ Implemented for the user-authorized blue, yellow and white palette on **2026-12-
 
 ## Visual direction
 
-A white showroom where real chair photography does the work, with blue and yellow used throughout. Navy-ink type on a white canvas, pale blue-white photo stages and pale-blue surface bands; brand blue for links, small accents, outlines, the selected category and focus; yellow for primary actions and small decoration. Solid blue bands (the home seating finder, the `/products` and `/services` heroes, the `/contact` and `/quote` pages and the footer) carry white text, and on the deep-blue and navy bands yellow becomes the accent colour. The catalogue opens with a slim header and a wide, shallow hero, then "Seating", a compact category selector and dense, precisely aligned groups of chairs. Avoid colours outside the palette, badges, statistics and unverified product claims.
+A white showroom where real chair photography does the work, with blue and yellow used throughout. Navy-ink type on a white canvas, pale blue-white photo stages and pale-blue surface bands; brand blue for links, small accents, outlines, the selected category and focus; yellow for primary actions and small decoration. Solid blue bands (the home seating finder, the `/products` and `/services` heroes, the `/contact` and `/quote` pages and the footer) carry white text, and on the deep-blue and navy bands yellow becomes the accent colour. The catalogue opens with a slim header and a wide, shallow hero, then "Seating", a compact category selector and dense, precisely aligned groups of chairs. Avoid colours outside the palette, badges, statistics and unverified product claims. Do not type arrow characters (`→`, `↗`, `‹`…): phones draw some of them as emoji. `<html>` carries the footer navy and `overscroll-behavior-y: none`, so no white shows past the end of a page; `body` paints the white canvas.
 
 ## Tokens
 
-Canonical definitions: [globals.css](../../app/globals.css). Colours are defined in two tiers: `--palette-*` primitives, then the role tokens built from them. Use the role tokens through Tailwind arbitrary values, for example `bg-[var(--color-surface)]`; do not hard-code hex values or use `--palette-*` primitives in components. The sticky header and the gallery's zoom label and arrow buttons keep their existing translucent `bg-white/95` fill.
+Canonical definitions: [globals.css](../../app/globals.css). Colours are defined in two tiers: `--palette-*` primitives, then the role tokens built from them. Use the role tokens through Tailwind arbitrary values, for example `bg-[var(--color-surface)]`; do not hard-code hex values or use `--palette-*` primitives in components. The sticky header and the gallery's zoom label keep their existing translucent `bg-white/95` fill.
 
 ### Palette primitives
 
@@ -49,7 +49,7 @@ Defaults on the white canvas; a [tone scope](#tone-scopes) re-maps them inside a
 | Headings, product names, body emphasis | `--color-text` | `#031C35` (ink) |
 | Supporting text | `--color-text-muted` | `#223F60` (slate) |
 | Placeholder | `--color-placeholder` | `#3B79B0` (steel) |
-| Blue accent: text links, arrows, eyebrows, FAQ +/−, secondary-button outline and text, current nav item, header brand name | `--color-brand` | `#0167D3` (blue) |
+| Blue accent: text links, eyebrows, FAQ +/−, secondary-button outline and text, current nav item, header brand name | `--color-brand` | `#0167D3` (blue) |
 | Blue hover | `--color-brand-hover` | `#024C96` (blue-deep) |
 | Text on a blue fill | `--color-on-brand` | `#FFFFFF` |
 | Primary action fill / hover; decoration | `--color-accent` / `--color-accent-hover` | `#FED304` / `#FEC903` |
@@ -145,7 +145,7 @@ The home page opens with the picture alone: a full-bleed hero that fills the fir
 
 `/contact`, `/quote` and the `/services` hero share a drawn backdrop based on images 1 and 3, [ShowroomSection](../../components/ShowroomSection.tsx): a deep-to-bright blue gradient with darker blue curves and a yellow sweep, all from role tokens. Keep the yellow and the lighter blues away from the white text: right of the text column when the content is side by side, below the text when it is stacked. `layout="photo"` (services) switches to two columns at md and moves the sweep further right for its wider text column.
 
-Contact people (Lokesh, Suresh Kumar): the name is always bold in `--color-brand` (blue on white, yellow on the navy footer and the mobile menu). On `/contact` the people and the email address are rows of one compact white `.tone-light` panel (name 20px, 22px from sm) with WhatsApp (sales only) and Call buttons on the right; keep it modest beside the page heading and the form.
+Contact person (Lokesh, no role line): the name is always bold in `--color-brand` (blue on white, yellow on the navy footer and the mobile menu). On `/contact` the person and the email address are rows of one compact white `.tone-light` panel (name 20px, 22px from sm) with WhatsApp and Call buttons on the right; keep it modest beside the page heading and the form.
 
 ## Catalogue layout
 
@@ -171,7 +171,7 @@ Header and footer show **Node Workspace Solutions** as a text link to `/` named 
 
 ## Interaction utilities
 
-`.button-primary`, `.button-secondary`, `.text-link`, `.field`, `.field-label`, `.filter-chip`, `.product-stage`, `.catalogue-grid`, `.product-tile` (+ `.tile-stage`, `.tile-photo`, `.tile-name`, `.tile-reveal`, `.tile-arrow`), `.faq-row` and `.catalogue-hero-fade` are the shared CSS contracts in Tailwind's components layer, alongside the [tone-scope](#tone-scopes) classes. Tailwind handles page layout, spacing and breakpoints. Do not add another styling framework.
+`.button-primary`, `.button-secondary`, `.text-link`, `.field`, `.field-label`, `.filter-chip`, `.product-stage`, `.catalogue-grid`, `.product-tile` (+ `.tile-stage`, `.tile-photo`, `.tile-name`, `.tile-reveal`), `.faq-row` and `.catalogue-hero-fade` are the shared CSS contracts in Tailwind's components layer, alongside the [tone-scope](#tone-scopes) classes. Tailwind handles page layout, spacing and breakpoints. Do not add another styling framework.
 
 ### Motion
 

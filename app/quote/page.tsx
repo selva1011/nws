@@ -21,13 +21,14 @@ export default async function Quote({
   searchParams: Promise<{ models?: string | string[] }>;
 }) {
   const params = await searchParams;
-  const slugs =
-    typeof params.models === "string"
-      ? params.models.split(",").slice(0, 3)
-      : [];
-  const models = PRODUCTS.filter((product) => slugs.includes(product.slug)).map(
-    (product) => `${product.name} (${product.sub})`,
+  const slugs = new Set(
+    typeof params.models === "string" ? params.models.split(",") : [],
   );
+  // Unknown slugs are dropped before the limit, so they never use a place.
+  const models = [...slugs]
+    .flatMap((slug) => PRODUCTS.find((product) => product.slug === slug) ?? [])
+    .slice(0, 3)
+    .map((product) => `${product.name} (${product.sub})`);
   return (
     <ShowroomSection>
       <div className="site-container section-space grid items-start gap-10 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">

@@ -160,7 +160,7 @@ export default async function ProductDetail({
                 href={`/quote?models=${product.slug}`}
                 className="button-primary"
               >
-                Enquire about this {noun} <span aria-hidden="true">→</span>
+                Enquire about this {noun}
               </Link>
               <a
                 href={whatsappHref(
@@ -263,7 +263,7 @@ export default async function ProductDetail({
                 More {categoryTitle(product.cat).toLowerCase()}
               </h2>
               <Link href={`/products?type=${product.cat}`} className="text-link !py-0 text-[13px]">
-                View all <span aria-hidden="true">→</span>
+                View all
               </Link>
             </div>
             <ul className="catalogue-grid">

@@ -21,7 +21,20 @@ export default function ContactForm({
 
   function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    // `required` accepts spaces, so blank answers are caught here.
+    for (const name of ["name", "message"]) {
+      const field = form.elements.namedItem(name) as HTMLInputElement;
+      if (!field.value.trim()) {
+        field.setCustomValidity("Please fill in this field.");
+        field.reportValidity();
+        return;
+      }
+    }
+    const data = new FormData(form);
+    const value = (name: string) => String(data.get(name) ?? "").trim();
+    const line = (label: string, text: string) =>
+      text ? `${label}: ${text}` : "";
     const body = [
       "Hello NWS,",
       "",
@@ -29,20 +42,18 @@ export default function ContactForm({
         ? "I’d like to discuss seating for my workspace."
         : "I have a workspace enquiry.",
       "",
-      `Name: ${String(data.get("name")).trim()}`,
-      `Email: ${String(data.get("email")).trim()}`,
-      data.get("phone") ? `Phone: ${String(data.get("phone")).trim()}` : "",
-      data.get("company")
-        ? `Company: ${String(data.get("company")).trim()}`
-        : "",
-      models.length ? `Models: ${models.join(", ")}` : "",
-      data.get("seats") ? `Seating quantity: ${data.get("seats")}` : "",
-      data.get("timeline") ? `Timing: ${data.get("timeline")}` : "",
+      line("Name", value("name")),
+      line("Email", value("email")),
+      line("Phone", value("phone")),
+      line("Company", value("company")),
+      line("Models", models.join(", ")),
+      line("Seating quantity", value("seats")),
+      line("Timing", value("timeline")),
       "",
       "Details:",
-      String(data.get("message") || "").trim(),
+      value("message"),
     ]
-      .filter((line, index, all) => line !== "" || all[index - 1] !== "")
+      .filter((text, index, all) => text !== "" || all[index - 1] !== "")
       .join("\n");
     const { submitter } = event.nativeEvent as SubmitEvent;
     const viaWhatsApp =
@@ -82,7 +93,8 @@ export default function ContactForm({
       <form
         onSubmit={prepare}
         className="space-y-6"
-        onChange={() => {
+        onChange={(event) => {
+          (event.target as unknown as HTMLInputElement).setCustomValidity("");
           if (draft) {
             setDraft("");
             setFeedback("");
