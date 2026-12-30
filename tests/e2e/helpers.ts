@@ -1,6 +1,6 @@
 import { expect, type Page, type TestInfo } from "@playwright/test";
 
-export const MARKETING_ROUTES = ["/", "/products", "/company", "/services", "/contact", "/about", "/quote"];
+export const MARKETING_ROUTES = ["/", "/products", "/services", "/contact", "/about", "/quote"];
 
 /** Collects console errors and uncaught page errors for the lifetime of the page. */
 export function trackErrors(page: Page) {

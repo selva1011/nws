@@ -25,10 +25,7 @@ export default function AboutPage() {
           or start a conversation about your space.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/company" className="button-primary">
-            Discover our story
-          </Link>
-          <Link href="/products" className="button-secondary">
+          <Link href="/products" className="button-primary">
             Explore seating
           </Link>
         </div>

@@ -5,7 +5,7 @@ Updated **2026-11-19** (white showroom catalogue). Direct imports, flat shared c
 | Component | Props | Boundary / consumers | Contract |
 |---|---|---|---|
 | [Header](../../components/Header.tsx) | None | Client; root only | Sticky 64px white navigation, text brand link ("Node Workspace Solutions home"), nested-route current state, mobile disclosure, Escape focus recovery, enquiry CTA |
-| [Footer](../../components/Footer.tsx) | None | Server; root only | Light-grey footer, text brand link, category/company/contact navigation, phone/email, enquiry CTA |
+| [Footer](../../components/Footer.tsx) | None | Server; root only | Light-grey footer, text brand link, category/primary-page navigation, phone/email, enquiry CTA |
 | [ProductCard](../../components/ProductCard.tsx) | `{ product: typeof PRODUCTS[number]; sizes?: string }` | Server-safe; home, catalogue, related products | Whole-tile link (`id="p-<slug>"`, `data-product`): framed display photo on a 4:5 bottom-aligned stage, title, reserved reveal line (verified style or "View details" + arrow), image ViewTransition. Hover/focus never changes layout; comparison checkboxes belong to catalogue, outside card links |
 | [SeatFinder](../../components/SeatFinder.tsx) | None | Client; home | Four workspace choices, local selected state, category suggestions and accessible update |
 | [ContactForm](../../components/ContactForm.tsx) | `{ mode?: 'contact' \| 'quote'; models?: string[] }` | Client; contact and quote | Native labeled fields; prepare/review local draft; mailto link; clipboard feedback and selectable fallback. Does not call API or claim delivery |

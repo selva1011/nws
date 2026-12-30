@@ -51,7 +51,6 @@ export default function Footer() {
             <h3 className="text-sm font-semibold">Discover NWS</h3>
             <ul className="mt-5 space-y-3 text-sm text-[var(--color-text-muted)]">
               {[
-                ["Our story", "/company"],
                 ["Workspace services", "/services"],
                 ["Seating collection", "/products"],
                 ["Contact us", "/contact"],
