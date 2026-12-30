@@ -84,6 +84,26 @@ function MenuButtonFace({ open }: { open: boolean }) {
   );
 }
 
+// Marks the navigation item in use (lg and up): an office chair standing on
+// the header's bottom line, 28px square. Drawn facing right.
+function NavChair() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 28 28"
+      fill="none"
+      strokeWidth="2.25"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="block h-7 w-7 stroke-[var(--color-brand)]"
+    >
+      <path d="M7.5 3C6.7 7.5 7.6 11.5 9 15.5M15 18.5V23M9 23H21" />
+      <path d="M10 16.5H20.5" strokeWidth="4" className="stroke-[var(--color-accent)]" />
+      <path d="M9 26H9.01M21 26H21.01" strokeWidth="3.5" />
+    </svg>
+  );
+}
+
 // Plus that folds into a minus when its section opens.
 function ExpandMark({ open }: { open: boolean }) {
   const bar =
@@ -125,15 +145,23 @@ export default function Header() {
   const header = useRef<HTMLElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const hovering = useRef(false);
-  // Blue highlight that glides to the navigation item being pointed at or focused.
-  const [spot, setSpot] = useState<{
-    href: string;
-    x: number;
-    width: number;
-  } | null>(null);
+  // The chair stands under the item pointed at or focused, otherwise under the
+  // current page. It turns to face the way it rolls.
+  const list = useRef<HTMLUListElement>(null);
+  const [centres, setCentres] = useState<number[] | null>(null);
+  const [pointed, setPointed] = useState({ index: -1, facing: 1 });
+  const current = links.findIndex(({ href }) => pathname.startsWith(href));
+  const seat = pointed.index >= 0 ? pointed.index : current;
 
-  function moveSpot(item: HTMLElement, href: string) {
-    setSpot({ href, x: item.offsetLeft, width: item.offsetWidth });
+  function pointAt(index: number) {
+    const next = index >= 0 ? index : current;
+    const facing =
+      seat < 0 || next < 0 || next === seat
+        ? pointed.facing
+        : next > seat
+          ? 1
+          : -1;
+    setPointed({ index, facing });
   }
 
   function showPanel(next: PanelKey | null) {
@@ -182,6 +210,24 @@ export default function Header() {
   const instant = { duration: 0 };
 
   useEffect(() => () => clearTimeout(timer.current), []);
+
+  // Centre of each label within the navigation. Labels change width with the
+  // current page's weight, and have none while the navigation is hidden.
+  useEffect(() => {
+    const items = Array.from(list.current?.children ?? []) as HTMLElement[];
+    if (!items.length || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => {
+      if (!items[0].offsetWidth) return;
+      setCentres(
+        items.map((item) => {
+          const label = item.querySelector("a")!;
+          return item.offsetLeft + label.offsetLeft + label.offsetWidth / 2;
+        }),
+      );
+    });
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
 
   // Escape works even when the card was opened by hover and focus is
   // elsewhere; a press outside the header closes a card opened by touch.
@@ -260,35 +306,38 @@ export default function Header() {
           </Link>
           <nav
             aria-label="Main navigation"
-            className="relative hidden h-full px-1 lg:block"
-            onPointerLeave={() => setSpot(null)}
+            className="relative hidden h-full lg:block"
+            onPointerLeave={() => pointAt(-1)}
           >
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 top-1/2 -mt-[26px] h-[52px] rounded-xl bg-[var(--color-surface)]"
-            />
-            <AnimatePresence>
-              {spot && (
-                <m.span
-                  key="spot"
-                  aria-hidden="true"
-                  initial={{ x: spot.x, width: spot.width, scale: 0.8 }}
-                  animate={{ x: spot.x, width: spot.width, scale: 1 }}
-                  exit={{ opacity: 0, transition: { duration: 0.16 } }}
-                  transition={reduced ? { duration: 0 } : SPRING_MENU}
-                  className="absolute left-0 top-1/2 -mt-[22px] block h-11 rounded-lg bg-[var(--color-selected)]"
-                />
-              )}
-            </AnimatePresence>
-            <ul className="flex h-full">
-              {links.map(({ label, href, panel: key }) => {
-                const page = pathname.startsWith(href) ? "page" : undefined;
-                const lit = spot?.href === href;
-                const tone = lit
-                  ? "text-[var(--color-on-selected)]"
-                  : page
-                    ? "text-[var(--color-brand)]"
-                    : "";
+            {centres && (
+              <AnimatePresence initial={false}>
+                {seat >= 0 && (
+                  <m.span
+                    key="chair"
+                    initial={{ x: centres[seat] - 14, scaleX: 0, scaleY: 0 }}
+                    animate={{
+                      x: centres[seat] - 14,
+                      scaleX: pointed.facing,
+                      scaleY: 1,
+                    }}
+                    exit={{
+                      scaleX: 0,
+                      scaleY: 0,
+                      transition: { duration: 0.16 },
+                    }}
+                    transition={SPRING_MENU}
+                    className="pointer-events-none absolute bottom-0 left-0 block origin-bottom"
+                  >
+                    <NavChair />
+                  </m.span>
+                )}
+              </AnimatePresence>
+            )}
+            <ul ref={list} className="flex h-full">
+              {links.map(({ label, href, panel: key }, index) => {
+                const page = index === current ? "page" : undefined;
+                const tone =
+                  page || index === seat ? "text-[var(--color-brand)]" : "";
                 return (
                   // Full-height items with no gaps, so the pointer never leaves
                   // one on its way down to the card.
@@ -297,29 +346,22 @@ export default function Header() {
                     className={`relative flex h-full items-center pl-5 ${key ? "pr-3" : "pr-5"}`}
                     onPointerEnter={(event) => {
                       if (event.pointerType === "touch") return;
-                      moveSpot(event.currentTarget, href);
+                      pointAt(index);
                       if (key) enterItem(event, key);
                     }}
                     onPointerLeave={key ? leaveItem : undefined}
-                    onFocus={(event) => moveSpot(event.currentTarget, href)}
+                    onFocus={() => pointAt(index)}
                     onBlur={(event) => {
                       const next = event.relatedTarget;
                       if (event.currentTarget.contains(next)) return;
-                      // Between items the highlight glides; it only goes when
-                      // focus leaves the navigation.
-                      const list = event.currentTarget.parentElement;
-                      if (!hovering.current && !list?.contains(next)) {
-                        setSpot(null);
+                      // Between items the chair rolls across; it only goes back
+                      // when focus leaves the navigation.
+                      if (!hovering.current && !list.current?.contains(next)) {
+                        pointAt(-1);
                       }
                       if (key && next) showPanel(null);
                     }}
                   >
-                    {page && (
-                      <span
-                        aria-hidden="true"
-                        className={`absolute inset-x-0 top-1/2 -mt-[22px] h-11 rounded-lg bg-[var(--color-page)] shadow-[0_2px_8px_-3px_var(--color-text-muted)] transition-opacity ${lit ? "opacity-0" : ""}`}
-                      />
-                    )}
                     <Link
                       href={href}
                       onClick={() => showPanel(null)}
@@ -328,6 +370,14 @@ export default function Header() {
                     >
                       {label}
                     </Link>
+                    {/* Server-rendered stand-in until the labels are measured. */}
+                    {page && !centres && (
+                      <span
+                        className={`absolute bottom-0 left-5 flex justify-center ${key ? "right-[38px]" : "right-5"}`}
+                      >
+                        <NavChair />
+                      </span>
+                    )}
                     {key && (
                       <>
                         <button

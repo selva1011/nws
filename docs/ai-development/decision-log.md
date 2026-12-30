@@ -6,6 +6,20 @@ Records intentional documentation/architecture decisions. Older entries below ar
 
 ---
 
+## 2026-12-30 — Header navigation without a box; an office chair marks the item in use
+
+| Field | Value |
+|---|---|
+| **Status** | Implemented; Header lint, type-check, header unit tests and a desktop Chrome check done; build, full unit suite and e2e not run |
+| **Problem** | The client found the pale-blue box around Seating, Workspace services and Contact unattractive and wanted a distinctive selected state. |
+| **Decision** | The track, the white current-page block and the blue highlight are removed. Items are plain text; a small line-drawn office chair stands on the header's bottom line under the current page and rolls to the item pointed at or focused. The menu cards are unchanged. |
+| **Alternatives considered** | A sliding underline or dot: rejected as generic. |
+| **Consequences** | Supersedes the navigation track and highlight in the entry below. The chair is decorative; the current page is also shown by blue semibold text and `aria-current`. On pages outside the navigation it appears only while an item is pointed at or focused. |
+| **Affected areas** | `components/Header.tsx`, [Design system](design-system.md), [Motion](motion.md), [Component registry](component-registry.md) |
+| **Approver** | User request on 2026-12-30 |
+
+---
+
 ## 2026-12-30 — One rectangular button shape; footer enquiry button on phones only
 
 | Field | Value |
