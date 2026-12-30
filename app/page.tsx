@@ -39,7 +39,6 @@ export default function Home() {
       <section className="site-container pb-8 pt-10 md:pt-16">
         <div className="mb-10 grid items-end gap-7 md:grid-cols-[1.5fr_1fr] md:gap-16">
           <div>
-            <p className="eyebrow mb-5">Node Workspace Solutions / Chennai</p>
             <h1 className="display-title">
               Your workday.
               <br />

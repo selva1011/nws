@@ -26,6 +26,7 @@ Versions agree between installed package metadata and `package-lock.json` on the
 
 | Package/tool | Declared in package.json | Installed / locked |
 |---|---|---|
+| Motion | `^14.14.0` | `14.14.0` (added 2026-11-30; not yet imported in app code) |
 | Next.js | `16.3.0` | `16.3.0` |
 | React / React DOM | `19.2.8` | `19.2.8` each |
 | TypeScript | `^5` | `5.9.3` |

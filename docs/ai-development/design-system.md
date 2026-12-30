@@ -102,7 +102,17 @@ Header and footer show **Node Workspace Solutions** as a text link to `/` named 
 
 `.button-primary`, `.button-secondary`, `.text-link`, `.field`, `.field-label`, `.filter-chip`, `.product-stage`, `.catalogue-grid`, `.product-tile` (+ `.tile-stage`, `.tile-photo`, `.tile-name`, `.tile-reveal`, `.tile-arrow`), `.faq-row` and `.catalogue-hero-fade` are the shared CSS contracts in Tailwind's components layer. Tailwind handles page layout, spacing and breakpoints. Do not add another styling framework.
 
-Motion is tied to action: tile lift/reveal (180ms), gallery zoom and photo cross-fade, and the existing React ViewTransition between tile and gallery. Reduced-motion CSS disables transitions and the tile lift. Unsupported view-transition browsers navigate normally.
+Existing motion is tied to action: tile lift/reveal (180ms), gallery zoom and photo cross-fade, and the existing React ViewTransition between tile and gallery. Reduced-motion CSS disables transitions and the tile lift. Unsupported view-transition browsers navigate normally.
+
+### Motion adoption
+
+The `motion` package is installed, but no mounted component currently imports it. Adopt it in small, verified stages rather than adding animation across the site at once:
+
+1. **Scroll-triggered section reveals first.** Start with a few meaningful below-the-fold sections on the home page. Reveal content as it enters the viewport using a short opacity/vertical movement; keep the content visible by default and do not animate every card or use continuous scroll-linked parallax. Avoid layout shifts, preserve server-rendered content, and keep the client boundary limited to the animated section.
+2. **Button feedback second.** Review the existing `.button-primary` and `.button-secondary` CSS hover/active transitions before adding Motion. Add Motion only if it improves clear hover, press, or state-change feedback; retain the existing focus outline, minimum target size, button semantics, and link navigation behavior. Avoid stacked CSS and Motion transforms.
+3. **Other transitions only when a specific interaction needs them.** Do not add a site-wide route transition or decorative motion as part of these stages without a separate UX decision.
+
+For Motion components, use the `motion/react` entry point inside a Client Component. Keep durations restrained and consistent with the existing `--motion-control`, `--motion-content`, and `--motion-section` timings. Respect `prefers-reduced-motion` by removing nonessential movement (not merely shortening it), and ensure content remains available when motion is disabled or unsupported. Verify keyboard, touch, reduced-motion, and viewport behavior before expanding the rollout.
 
 ## Reference research
 

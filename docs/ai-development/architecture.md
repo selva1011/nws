@@ -29,7 +29,7 @@ flowchart TD
 
 ## Styles and infrastructure
 
-Tailwind v4 through PostCSS plus shared global CSS utilities/tokens. No new package, font download, CSS framework, icon library or configuration was introduced. Runtime dependencies remain Next/React/React DOM. TypeScript is strict; direct imports use `@/` or relative paths.
+Tailwind v4 through PostCSS plus shared global CSS utilities/tokens. No font download, CSS framework, icon library or extra configuration was introduced. `motion` (`14.14.0`) was installed on 2026-11-30 alongside Next/React/React DOM (not yet imported in mounted UI). TypeScript is strict; direct imports use `@/` or relative paths.
 
 All mounted images use next/image and local public assets. No new remote image configuration is required. System typography avoids a font-network dependency. Content ownership stays in page-local markup and app/products/catalogue.ts.
 

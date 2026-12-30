@@ -25,7 +25,7 @@ Current design direction: [Design system](design-system.md). State contracts: [D
 - Pair every colour state with a non-colour cue (outline weight, ✓, underline, label or icon) and keep text ≥4.5:1 and control boundaries ≥3:1 against their surface; the [Design system](design-system.md) lists the verified pairs and state treatments.
 - Keep the category in the URL so Back/Forward restore filter and scroll. Hover-only effects must be scoped to `(hover: hover) and (pointer: fine)`, mirrored on `:focus-visible`, and must not change layout. Show only verified product attributes; use "View details" when data is sparse.
 - Enquiry preparation uses native required/email validation; optional fields stay optional. Editing details invalidates the old draft. Clipboard failures retain a selectable text fallback. Never silently send an enquiry or reset unsent details.
-- Respect reduced motion and avoid hover-only information. Keep animation secondary to content and selection feedback.
+- Respect reduced motion and avoid hover-only information. Keep animation secondary to content and selection feedback. Motion rollout is staged: viewport-triggered section reveals first, then restrained button feedback after reviewing existing CSS transitions; see [Design system](design-system.md#motion-adoption). Do not add decorative or route-wide transitions without a separate UX decision.
 - Readability/semantic source checks are not an accessibility certification. Record actual browser, assistive-technology and contrast checks in [Testing](testing-and-validation.md).
 
 ## Scope
