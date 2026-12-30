@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 const links = [
   ["Seating", "/products"],
   ["Workspace services", "/services"],
-  ["Our story", "/company"],
   ["Contact", "/contact"],
 ];
 

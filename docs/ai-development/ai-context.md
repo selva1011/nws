@@ -14,11 +14,11 @@ NWS is a Chennai office-seating catalogue for individuals and teams. The user au
 | Plan seating | Product/shortlist slugs → quote form → review draft → mailto/copy | Visitor must send the email; no automatic delivery/storage |
 | Contact | Contact form uses the same email-draft flow; phone/email links | Existing contact ownership needs business verification |
 
-Company/services/about are brand-specific server-rendered pages. Unsupported certification, warranty, delivery and business-statistic promises were removed from mounted copy. Service scope and product details are confirmed on enquiry.
+Services/about are brand-specific server-rendered pages. Unsupported certification, warranty, delivery and business-statistic promises were removed from mounted copy. Service scope and product details are confirmed on enquiry.
 
 ## System in one paragraph
 
-One Next.js App Router app, seven fixed page routes, 32 product details and one legacy POST endpoint. Root layout mounts Header/Footer and owns the main landmark. All page entry files are Server Components with focused clients for navigation, finder, catalogue, gallery and enquiries. Quote reads searchParams and renders on demand; other marketing pages/product details prerender. Content stays local; catalogue.ts owns product records. No database, CMS, auth, global store, server action, automatic email service or application fetch remains in mounted UI. The legacy contact API still logs arbitrary submissions; it has no UI caller. Four standalone components are unmounted. See [Architecture](architecture.md) and [Data flow](data-flow.md).
+One Next.js App Router app, six fixed page routes, 32 product details and one legacy POST endpoint. Root layout mounts Header/Footer and owns the main landmark. All page entry files are Server Components with focused clients for navigation, finder, catalogue, gallery and enquiries. Quote reads searchParams and renders on demand; other marketing pages/product details prerender. Content stays local; catalogue.ts owns product records. No database, CMS, auth, global store, server action, automatic email service or application fetch remains in mounted UI. The legacy contact API still logs arbitrary submissions; it has no UI caller. Four standalone components are unmounted. See [Architecture](architecture.md) and [Data flow](data-flow.md).
 
 ## Toolchain snapshot
 

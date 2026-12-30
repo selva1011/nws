@@ -1,6 +1,6 @@
 # Node Workspace Solutions
 
-NWS is a marketing and product-catalogue website for Node Workspace Solutions, an ergonomic office-furniture company based in Chennai, India. Visitors can browse chair collections, review workspace services, learn about the company, and start a quote or contact enquiry.
+NWS is a marketing and product-catalogue website for Node Workspace Solutions, an ergonomic office-furniture company based in Chennai, India. Visitors can browse chair collections, review workspace services, and start a quote or contact enquiry.
 
 The intended production domain is `nwsworkspace.com`, with Vercel as the deployment target. Hosting configuration and deployment health are not managed in this repository.
 
@@ -41,7 +41,6 @@ npm run test:e2e      # Playwright E2E + accessibility (builds and serves on :31
 |---|---|
 | `/` | Home, categories, guided seating finder and FAQs |
 | `/products` | Showroom catalogue grouped by category, with a URL category filter |
-| `/company` | NWS story and selection approach |
 | `/services` | Workspace services and process |
 | `/quote` | Product-aware enquiry draft and email handoff |
 | `/contact` | Contact details and enquiry draft |
