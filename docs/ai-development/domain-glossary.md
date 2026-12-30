@@ -16,7 +16,7 @@ Current source terminology, updated **2026-11-19**. Product labels come from [ca
 | Shortlist | Up to three catalogue slugs in `/quote?models=`; the catalogue comparison UI was removed on 2026-11-19, so the UI now passes one model per enquiry |
 | Seating finder | Four work-setting choices linking to relevant categories; not a health/ergonomic assessment |
 | Enquiry draft | Local plain-text message prepared for the visitor to send through their email app or copy; not a delivered lead |
-| Workspace services | Topics for discussing planning, sourcing, installation, support, fitouts and upgrades; actual scope/availability must be confirmed |
+| Workspace services | The four services supplied by the owner on 2026-12-30: office chair supply, chair repair and maintenance, spare parts replacement, corporate bulk orders; price, availability and timing are confirmed on enquiry |
 | `BASE` / `DISPLAY` | `/products images/` (originals) and `/product-display/` (framed display copies, same file names), defined in catalogue.ts; spaces/case in paths must be preserved |
 | `nwsworkspace.com` | Intended production domain; hosted ownership/deployment not verified |
 

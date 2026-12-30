@@ -23,8 +23,8 @@ test("detail page offers verified specs, zoom and call", async ({ page }) => {
   const stage = page.getByRole("button", { name: /Zoom in on BUTTERFLY HB/ });
   await stage.click();
   await expect(page.getByRole("button", { name: /Zoom out of BUTTERFLY HB/ })).toHaveAttribute("aria-pressed", "true");
-  const call = page.getByRole("link", { name: /^Call \+91 98765 43210/ });
-  await expect(call).toHaveAttribute("href", "tel:+919876543210");
+  const call = page.getByRole("link", { name: /^Call \+91 95660 85040/ });
+  await expect(call).toHaveAttribute("href", "tel:+919566085040");
 });
 
 test("enquiry handoff carries the model; invalid slugs are ignored", async ({ page }) => {

@@ -4,48 +4,57 @@ import SeatingShowcase from "@/components/SeatingShowcase";
 import ShowroomSection from "@/components/ShowroomSection";
 
 export const metadata: Metadata = {
-  title: "Workspace Services | NWS Chennai",
+  title: "Office Chair Supply, Repair & Spare Parts | NWS Chennai",
   description:
-    "Discuss space planning, furniture sourcing, installation and workspace upgrades with Node Workspace Solutions.",
+    "Office chair supply, repair and maintenance, spare parts replacement and corporate bulk orders from Node Workspace Solutions in Chennai.",
   alternates: { canonical: "/services" },
 };
 
 const services = [
   {
-    title: "Space planning & design",
-    text: "Bring your room dimensions, team size and the way you work. Discuss a furniture layout that makes sense for your space.",
+    title: "Office Chair Supply",
+    text: "Supply of office seating products for individual and corporate requirements.",
     details:
-      "Useful to share: a floor plan, photographs, seating quantities and the types of work your space supports.",
+      "Whether you need one chair for a home desk or seating for a full office, we help you choose from our collection to suit the person, the room and the work.",
+    points: [
+      "Executive, task, visitor and training chairs, plus lounge seating and sofas",
+      "Help with choosing a model for desks, cabins, meeting rooms and reception areas",
+      "Tell us the quantity and the models you like, and we’ll confirm price and availability",
+    ],
   },
   {
-    title: "Product supply & sourcing",
-    text: "Build a shortlist across task, executive, visitor, training and lounge seating. Discuss suitable options for individual desks or a wider workspace.",
+    title: "Chair Repair & Maintenance",
+    text: "Repair and servicing of office chairs to maintain their usability and performance.",
     details:
-      "Ask about: model specifications, material and colour options, quantities, price and current availability.",
+      "A chair that sinks, wobbles or squeaks may not need replacing. Tell us what is wrong and we’ll advise whether a repair makes sense.",
+    points: [
+      "Common problems: seat height that won’t hold, a tilt that sticks, loose arms or an unsteady base",
+      "Servicing for a single chair or for the chairs across an office",
+      "Send photos or a short video of the problem on WhatsApp to help us assess it",
+    ],
   },
   {
-    title: "Delivery & installation",
-    text: "Plan how your furniture will get from a shortlist to its place in the office. Discuss delivery access and assembly requirements before ordering.",
+    title: "Spare Parts Replacement",
+    text: "Replacement of chair components such as wheels, gas lifts, armrests and mechanisms.",
     details:
-      "Useful to share: location, floor level, lift access, working hours and your preferred installation window. Confirm coverage, timing and charges with the team.",
+      "Replacing one worn part can keep a good chair in use. We’ll check which part suits your chair before you order.",
+    points: [
+      "Wheels: for chairs that drag, stick or no longer roll smoothly",
+      "Gas lifts: for seats that sink or won’t adjust in height",
+      "Armrests: for arms that are cracked, loose or worn",
+      "Mechanisms: for a tilt or recline that no longer works or locks",
+    ],
   },
   {
-    title: "After-sales support",
-    text: "Have a question about an existing chair or a larger seating installation? Discuss the model and the support you need.",
+    title: "Corporate Bulk Orders",
+    text: "Seating supply solutions for offices, institutions and commercial establishments.",
     details:
-      "Useful to share: product name, purchase information and clear photographs of the issue. Warranty terms and service availability need confirmation for your product.",
-  },
-  {
-    title: "Workspace fitouts",
-    text: "Bring the bigger picture together. Discuss furniture requirements as part of a new office or a wider workspace project.",
-    details:
-      "Useful to share: the project scope, plans, target timeline and any partners already involved. Agree the scope of work before proceeding.",
-  },
-  {
-    title: "Refurbishment & upgrades",
-    text: "Make a plan for the space you already have. Discuss what you want to keep, what needs attention and what you would like to change.",
-    details:
-      "Useful to share: an inventory, photographs, condition of existing furniture and your priorities. Repair, refurbishment and replacement options are assessed on enquiry.",
+      "Furnishing a new office, adding a team or replacing older chairs? Share the full requirement once and discuss it with one team.",
+    points: [
+      "For offices, institutions, training centres and other commercial spaces",
+      "Combine different chair types for workstations, cabins, meeting rooms and waiting areas",
+      "Share quantities, location and your target date, and we’ll confirm pricing and delivery details",
+    ],
   },
 ];
 
@@ -57,16 +66,16 @@ export default function Services() {
           <div className="intro-rise">
             <p className="eyebrow mb-5">Workspace services</p>
             <h1 className="display-title !text-[clamp(44px,5.5vw,74px)]">
-              The whole space.
+              Chairs supplied.
               <br />
-              Considered.
+              Chairs cared for.
             </h1>
             <p className="copy mt-7">
-              Seating is a good beginning. Bring us your plans for the rest,
-              from a fresh layout to a workspace ready for its next chapter.
+              New office chairs, repairs, spare parts and bulk orders. One team
+              for the seating you need and the seating you already have.
             </p>
             <Link className="button-primary mt-7" href="/quote">
-              Discuss your workspace
+              Tell us what you need
             </Link>
           </div>
           <SeatingShowcase className="h-[320px] md:h-[400px]" />
@@ -74,16 +83,15 @@ export default function Services() {
       </ShowroomSection>
       <section className="site-container section-space grid items-start gap-10 md:grid-cols-[.7fr_1.3fr] md:gap-20">
         <div data-reveal="up" className="md:sticky md:top-[calc(var(--header-height)+24px)]">
-          <p className="eyebrow mb-4">How we can help</p>
+          <p className="eyebrow mb-4">Our services</p>
           <h2 className="section-title">
-            From first ideas
+            From one chair
             <br />
-            to next steps.
+            to a full office.
           </h2>
           <p className="copy mt-6">
-            Explore the areas you’d like to discuss. Each project starts by
-            confirming the scope, availability and practical details with our
-            team.
+            Choose the service you need and send us the details. Our team will
+            confirm availability, price and timing with you.
           </p>
         </div>
         <div data-reveal="up">
@@ -94,8 +102,13 @@ export default function Services() {
               open={i === 0}
             >
               <summary>{service.title}</summary>
-              <p className="copy">{service.text}</p>
-              <p className="copy text-sm">{service.details}</p>
+              <p className="copy !text-[var(--color-text)]">{service.text}</p>
+              <p className="copy">{service.details}</p>
+              <ul className="mt-4 max-w-[60ch] list-disc space-y-2 pl-5 text-[15px] leading-7 text-[var(--color-text-muted)] marker:text-[var(--color-brand)]">
+                {service.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
               <Link href="/quote" className="text-link mt-4">
                 Include this in your enquiry
               </Link>

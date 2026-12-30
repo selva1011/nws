@@ -1,6 +1,8 @@
 "use client";
 
 import { FormEvent, useRef, useState } from "react";
+import { whatsappHref } from "./contact-details";
+import { WhatsAppIcon } from "./WhatsAppButton";
 
 export default function ContactForm({
   mode = "contact",
@@ -42,8 +44,20 @@ export default function ContactForm({
     ]
       .filter((line, index, all) => line !== "" || all[index - 1] !== "")
       .join("\n");
+    const { submitter } = event.nativeEvent as SubmitEvent;
+    const viaWhatsApp =
+      submitter instanceof HTMLButtonElement && submitter.value === "whatsapp";
+    if (viaWhatsApp) {
+      window.open(whatsappHref(body), "_blank", "noopener,noreferrer");
+    }
+    // The review panel also opens after WhatsApp: a blocked or missing
+    // WhatsApp cannot be detected, so the other ways to send stay in reach.
     setDraft(body);
-    setFeedback("");
+    setFeedback(
+      viaWhatsApp
+        ? "WhatsApp should now be open with your enquiry. Press send there to reach us. If it didn’t open, use the options here."
+        : "",
+    );
     requestAnimationFrame(() => result.current?.focus());
   }
 
@@ -82,8 +96,8 @@ export default function ContactForm({
               : "What can we help with?"}
           </h2>
           <p className="mt-3 text-sm leading-6 text-[var(--color-text-muted)]">
-            Complete the details to prepare an email. You’ll review and send it
-            using your email app.
+            Fill in the details and send them to our sales team on WhatsApp, or
+            review the enquiry first and send it by email.
           </p>
           <p className="mt-3 text-xs text-[var(--color-text-muted)]">
             Fields marked * are required.
@@ -207,12 +221,21 @@ export default function ContactForm({
             Up to 1,500 characters. Avoid including sensitive information.
           </p>
         </div>
-        <button type="submit" className="button-primary w-full">
-          Review your enquiry <span aria-hidden="true">↗</span>
-        </button>
+        <div className="grid gap-3">
+          <button
+            type="submit"
+            value="whatsapp"
+            className="button-primary w-full !gap-2.5"
+          >
+            <WhatsAppIcon /> Send on WhatsApp
+          </button>
+          <button type="submit" className="button-secondary w-full">
+            Review your enquiry
+          </button>
+        </div>
         <p className="text-xs leading-6 text-[var(--color-text-muted)]">
-          This step prepares a draft only. Send the email to complete your
-          enquiry.
+          Your enquiry reaches us once you press send in WhatsApp or your email
+          app.
         </p>
       </form>
       {draft && (
@@ -226,12 +249,19 @@ export default function ContactForm({
             Your enquiry is ready to send.
           </h3>
           <p className="mt-3 text-sm leading-6 text-[var(--color-text-muted)]">
-            Open the draft in your email app, then send it to
-            sales@nwsworkspace.com. If an email app isn’t configured, copy the
-            text instead.
+            Send it on WhatsApp, or open the draft in your email app and send it
+            to sales@nwsworkspace.com. You can also copy the text.
           </p>
           <div className="my-5 flex flex-wrap gap-3">
-            <a className="button-primary" href={emailHref}>
+            <a
+              className="button-primary !gap-2.5"
+              href={whatsappHref(draft)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <WhatsAppIcon /> Open in WhatsApp
+            </a>
+            <a className="button-secondary" href={emailHref}>
               Open email draft
             </a>
             <button

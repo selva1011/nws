@@ -43,8 +43,8 @@ npm run test:e2e      # Playwright E2E + accessibility (builds and serves on :31
 | `/` | Home, categories, guided seating finder and FAQs |
 | `/products` | Showroom catalogue grouped by category, with a URL category filter |
 | `/services` | Workspace services and process |
-| `/quote` | Product-aware enquiry draft and email handoff |
-| `/contact` | Contact details and enquiry draft |
+| `/quote` | Product-aware enquiry, sent through WhatsApp or email |
+| `/contact` | Contact details and enquiry form |
 | `/about` | Brand introduction |
 | `/api/contact` | Legacy logging-only POST; no current UI caller |
 
@@ -56,7 +56,7 @@ The design is a white seating showroom with blue and yellow used throughout (pal
 
 Pages and page-local content live in `app/`; shared components live in `components/`; images live in `public/`. The root layout owns navigation and footer. No database, CMS, authentication, or checkout is implemented.
 
-**Enquiries use an email handoff:** visitors review a locally prepared draft, then open their email app or copy the text and send it themselves. There is no automatic delivery or storage. The legacy contact API remains public and logs only; the UI does not call it. Existing phone/email details need owner verification before launch. See the [prioritized issue register](docs/ai-development/known-issues.md).
+**Enquiries use a WhatsApp or email handoff:** the form opens WhatsApp with the enquiry typed in, or shows a draft to email or copy. Visitors press send themselves. There is no automatic delivery or storage. The legacy contact API remains public and logs only; the UI does not call it. Existing phone/email details need owner verification before launch. See the [prioritized issue register](docs/ai-development/known-issues.md).
 
 ## Repository documentation
 

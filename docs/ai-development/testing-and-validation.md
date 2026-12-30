@@ -80,6 +80,6 @@ Calculated from sRGB token values; full table in [Design system](design-system.m
 | Browsers/devices | Branded Safari/Chrome on real iOS/Android devices (engines are covered by Playwright WebKit/Firefox/Chromium), 200% zoom, forced colours |
 | Motion | Reduced motion is covered by Playwright media emulation for the tile hover only, not by toggling the OS setting. The 2026-12-30 motion system has no test or browser coverage yet (U06) |
 | Accessibility | Screen-reader pass, full WCAG audit |
-| Production | Owner verifies phone/email (the number looks like a placeholder), hosted image availability and actual sending |
+| Production | Owner verifies the WhatsApp number and email, hosted image availability and actual sending |
 
 No tracked CI runs the suites yet (K11). No Lighthouse, deployment, inbox receipt or screen-reader audit was performed.

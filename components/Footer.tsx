@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ORDERS_CONTACT, SALES_CONTACT, whatsappHref } from "./contact-details";
+import PhoneNumber from "./PhoneNumber";
 
 const footerLink = "hover:text-[var(--color-brand)]";
 
@@ -69,15 +71,33 @@ export default function Footer() {
                 sales@nwsworkspace.com
               </a>
               <a
-                href="tel:+919876543210"
+                href={whatsappHref()}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`inline-block py-1 ${footerLink}`}
               >
-                +91 98765 43210
+                Chat on WhatsApp
               </a>
+              {[SALES_CONTACT, ORDERS_CONTACT].map(({ name, role, phone, tel }) => (
+                <a
+                  key={tel}
+                  href={tel}
+                  className={`inline-block py-1 ${footerLink}`}
+                >
+                  <span className="block text-lg font-bold leading-snug text-[var(--color-brand)]">
+                    {name}
+                  </span>
+                  <span className="block font-medium">{role}</span>
+                  <span className="block text-base">
+                    <PhoneNumber phone={phone} />
+                  </span>
+                </a>
+              ))}
             </address>
           </div>
         </div>
-        <div className="flex flex-col justify-between gap-1 border-t border-[var(--color-border)] py-5 text-xs text-[var(--color-text-muted)] sm:flex-row">
+        {/* Bottom space keeps the last line clear of the WhatsApp button. */}
+        <div className="flex flex-col justify-between gap-1 border-t border-[var(--color-border)] pb-20 pt-5 text-xs text-[var(--color-text-muted)] sm:flex-row">
           <span>© {new Date().getFullYear()} Node Workspace Solutions</span>
           <span>A space for your kind of work.</span>
         </div>

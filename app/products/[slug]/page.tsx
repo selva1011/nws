@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import PhoneNumber from "@/components/PhoneNumber";
 import ProductCard from "@/components/ProductCard";
+import { SALES_CONTACT, whatsappHref } from "@/components/contact-details";
+import { WhatsAppIcon } from "@/components/WhatsAppButton";
 import BackToCatalogue from "./BackToCatalogue";
 import ProductGallery from "./ProductGallery";
 import { PRODUCTS, SPEC_FIELDS, categoryTitle } from "../catalogue";
@@ -160,11 +163,22 @@ export default async function ProductDetail({
                 Enquire about this {noun} <span aria-hidden="true">→</span>
               </Link>
               <a
-                href="tel:+919876543210"
-                className="button-secondary"
-                aria-label={`Call +91 98765 43210 about ${product.title}`}
+                href={whatsappHref(
+                  `Hi Node Workspace Solutions, I’d like to know more about the ${product.title} (${categoryTitle(product.cat)}) on your website.`,
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="button-secondary !gap-2.5"
+                aria-label={`WhatsApp us about ${product.title}`}
               >
-                Call +91 98765 43210
+                <WhatsAppIcon /> WhatsApp us
+              </a>
+              <a
+                href={SALES_CONTACT.tel}
+                className="button-secondary !gap-2"
+                aria-label={`Call ${SALES_CONTACT.phone} about ${product.title}`}
+              >
+                Call <PhoneNumber phone={SALES_CONTACT.phone} />
               </a>
             </div>
             <dl className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-border)] text-sm">

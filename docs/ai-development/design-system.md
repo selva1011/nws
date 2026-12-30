@@ -145,6 +145,8 @@ The home page opens with the picture alone: a full-bleed hero that fills the fir
 
 `/contact`, `/quote` and the `/services` hero share a drawn backdrop based on images 1 and 3, [ShowroomSection](../../components/ShowroomSection.tsx): a deep-to-bright blue gradient with darker blue curves and a yellow sweep, all from role tokens. Keep the yellow and the lighter blues away from the white text: right of the text column when the content is side by side, below the text when it is stacked. `layout="photo"` (services) switches to two columns at md and moves the sweep further right for its wider text column.
 
+Contact people (Lokesh, Suresh Kumar): the name is always bold in `--color-brand` (blue on white, yellow on the navy footer and the mobile menu). On `/contact` the people and the email address are rows of one compact white `.tone-light` panel (name 20px, 22px from sm) with WhatsApp (sales only) and Call buttons on the right; keep it modest beside the page heading and the form.
+
 ## Catalogue layout
 
 - **Hero** (`/products`): full-bleed, shallow (188px phone, 240px sm, 300px md, 340px lg), a `.tone-azure` section with a white heading and paragraph. The photo (`task-chair-banner.png`) is anchored to the right edge: the right 66% from md up, capped at 860px; full width on phones up to a 420px cap (540px from sm), cropped `object-[100%_45%]` / `md:object-[100%_60%]` so the chair stays whole. `.catalogue-hero-fade` fades the azure canvas out over the photo so the heading sits on flat blue: below md the canvas stays solid across the first 55% of the photo box (the text ends there and the chair starts at about 57%), from md up it ramps out over the first 46%. One-line introduction; the image is decorative (`alt=""`).

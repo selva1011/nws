@@ -67,13 +67,13 @@ export default function Home() {
             >
               <div>
                 <p className="text-xs text-[var(--color-text-muted)]">
-                  Consider your whole workspace
+                  Supply, repair, spare parts and bulk orders
                 </p>
                 <Link
                   href="/services"
                   className="mt-1 block text-sm font-semibold hover:text-[var(--color-brand)]"
                 >
-                  From a seat to a space <span aria-hidden="true">↗</span>
+                  See our services <span aria-hidden="true">↗</span>
                 </Link>
               </div>
               <span
@@ -224,7 +224,7 @@ export default function Home() {
             ],
             [
               "Can I enquire about seating for a whole team?",
-              "Yes. Include your seating quantity, the spaces you are furnishing and any preferred models in your enquiry. You can prepare an email from the planning page.",
+              "Yes. Include your seating quantity, the spaces you are furnishing and any preferred models in your enquiry. You can send it on WhatsApp or by email from the planning page.",
             ],
             [
               "Where can I find prices and dimensions?",
@@ -232,7 +232,7 @@ export default function Home() {
             ],
             [
               "How do I send an enquiry?",
-              "Select a product and choose Enquire about this chair, or use Plan your seating. The form prepares an email for you to send through your email app. You can also copy the enquiry or call the team.",
+              "Select a product and choose Enquire about this chair, or use Plan your seating. The form opens WhatsApp with your details filled in, ready for you to send. You can also send it by email, copy it or call the team.",
             ],
           ].map(([question, answer]) => (
             <details key={question} data-reveal="up" className="faq-row max-md:py-3 max-md:[&>p]:mt-2 max-md:[&>p]:leading-6 max-md:[&>summary]:text-base">
